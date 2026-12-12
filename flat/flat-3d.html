@@ -160,6 +160,11 @@
     <label class="chk"><input type="checkbox" id="tDims" checked> Dimension lines</label>
     <label class="chk"><input type="checkbox" id="tCleat" checked> French-cleat rails</label>
     <label class="chk"><input type="checkbox" id="tSize"> Furniture sizes on model</label>
+    <label class="chk"><input type="checkbox" id="tSpace"> Space used &amp; left</label>
+    <div class="lbl" style="margin:1px 0 4px 20px;text-transform:none;letter-spacing:.01em;font-size:9.5px;font-weight:500">
+      <span style="color:#2a2d31">■</span> taken by furniture &nbsp;
+      <span style="color:#3f6b5f">■</span> clear floor &nbsp;· best seen in Top plan
+    </div>
     <label class="chk"><input type="checkbox" id="tFans"> Spin the fans</label>
   </div>
 
@@ -519,7 +524,7 @@ makeWall(7.33,16, 7.33,21, WT, CH, [{s:1.3,e:3.6, y0:0, y1:DH, glass:null}]);
 makeWall(11,16, 11,21, WT, CH, [{s:0.4,e:4.6, y0:0, y1:7.5, glass:null}]);
 // lobby/toilet ↔ daughter's bedroom — her door
 makeWall(0,21, 11,21, WT, CH, [{s:7.5,e:10.25, y0:0, y1:DH, glass:null}]);
-// daughter's bedroom east wall (TV wall on the hall side) — solid
+// daughter's bedroom east wall (sofa sits against this on the hall side) — solid
 makeWall(11,21, 11,32, WT, CH, []);
 
 // hall ↔ kitchen (x=22, z 3→14) — 4' opening
@@ -537,7 +542,7 @@ makeWall(22,19, 33,19, WT, CH, [
   {s:0.40, e:3.15, y0:0, y1:DH, glass:null},   // bedroom entry, off the lobby
   {s:4.00, e:6.75, y0:0, y1:DH, glass:null}    // attached toilet
 ]);
-// master bedroom ↔ hall — solid (sofa sits against this on the hall side)
+// master bedroom ↔ hall — solid (TV wall on the hall side)
 makeWall(22,19, 22,32, WT, CH, []);
 
 /* ===================== FLOORS ========================================= */
@@ -771,43 +776,46 @@ chair(19.5, 11.6, -Math.PI/2); chair(19.5, 13.3, -Math.PI/2);   // south side, f
 box(gFurn, mats.green, 16.5, 2.75, 12.45, 0.8,0.6,0.8, {noShadow:true});
 pendant(16.5, 12.45, 3.4);
 
-// ---- TV wall on the long side (the daughter's bedroom wall)
-slab(gFurn, mats.white, 11.3, 21.0, 12.65, 27.0, 0.0, 1.5, {solid:true});   // low unit
-slab(gFurn, mats.oak,   11.3, 21.0, 12.7,  27.0, 1.5, 1.68, {noShadow:true});
+// ---- TV wall on the SOUTH long side (the master bedroom wall).
+// Swapped with the sofa: TV right, sofa left, as the Top plan reads them.
+// Everything here faces -X, into the room, so fronts stand proud at smaller x.
+slab(gFurn, mats.white, 20.35, 21.0, 21.70, 27.0, 0.0, 1.5, {solid:true});   // low unit
+slab(gFurn, mats.oak,   20.30, 21.0, 21.70, 27.0, 1.5, 1.68, {noShadow:true});
 // four closed box drawers. Fronts stand 0.05 proud of the carcass face at
-// 12.65 — coplanar faces z-fight and read as flickering doors.
+// 20.35 — coplanar faces z-fight and read as flickering doors.
 for(let i=0;i<4;i++){
   const a=21.0+i*1.5+0.04, b=21.0+(i+1)*1.5-0.04;
-  slab(gFurn, mats.white, 12.61, a, 12.70, b, 0.10, 1.42);
+  slab(gFurn, mats.white, 20.30, a, 20.39, b, 0.10, 1.42);
 }
-for(let i=0;i<4;i++) box(gFurn, mats.metal, 12.74, 0.75, 21.75+i*1.5, 0.05,0.06,0.9,{noShadow:true});
+for(let i=0;i<4;i++) box(gFurn, mats.metal, 20.26, 0.75, 21.75+i*1.5, 0.05,0.06,0.9,{noShadow:true});
 // 55" TV ≈ 4' wide
-slab(gFurn, mats.dark,   12.48, 21.95, 12.62, 26.05, 3.1, 5.45);
-slab(gFurn, mats.screen, 12.63, 22.0, 12.68, 26.0, 3.2, 5.35, {noShadow:true});
+slab(gFurn, mats.dark,   20.38, 21.95, 20.52, 26.05, 3.1, 5.45);
+slab(gFurn, mats.screen, 20.32, 22.0, 20.37, 26.0, 3.2, 5.35, {noShadow:true});
 // ---- CLOSED box run over the screen, replacing the three open boxes.
 // Open shelves above a television shed dust straight down onto the panel.
 // This run is shuttered, and its solid bottom board is the canopy: underside
 // at 6'4", which is 11" above the top of the screen at 5'5".
-const OBz0=21.0, OBz1=27.0, OBy0=6.333, OBy1=7.667, OBx0=11.25, OBx1=12.5;
-cleatRail(11.28,OBz0, 11.28,OBz1, [6.45, 7.15]);   // hidden behind it; still lifts off
-slab(gFurn, mats.offwhite, OBx0, OBz0, OBx1, OBz1, OBy0, OBy1, {solid:true});   // carcass
-slab(gFurn, mats.oak,      OBx0, OBz0, OBx1+0.06, OBz1, OBy1, OBy1+0.09);       // oak cap
+const OBz0=21.0, OBz1=27.0, OBy0=6.333, OBy1=7.667, OBxF=20.5, OBxB=21.75;  // F=front, B=back
+cleatRail(21.54,OBz0, 21.54,OBz1, [6.45, 7.15]);   // hidden behind it; still lifts off
+slab(gFurn, mats.offwhite, OBxF, OBz0, OBxB, OBz1, OBy0, OBy1, {solid:true});   // carcass
+slab(gFurn, mats.oak,      OBxF-0.06, OBz0, OBxB, OBz1, OBy1, OBy1+0.09);       // oak cap
 for(let i=0;i<3;i++){                              // three shutters, 2'0" each
   const a=OBz0+2.0*i+0.04, b=OBz0+2.0*(i+1)-0.04;
-  slab(gFurn, (i===1)?mats.oak:mats.white, OBx1-0.04, a, OBx1+0.05, b, OBy0+0.05, OBy1-0.05);
-  box(gFurn, mats.metal, OBx1+0.09, OBy0+0.26, (a+b)/2, 0.05,0.06,1.4, {noShadow:true});
+  slab(gFurn, (i===1)?mats.oak:mats.white, OBxF-0.05, a, OBxF+0.04, b, OBy0+0.05, OBy1-0.05);
+  box(gFurn, mats.metal, OBxF-0.09, OBy0+0.26, (a+b)/2, 0.05,0.06,1.4, {noShadow:true});
 }
-box(gFurn, mats.white, 11.95, 2.55, 20.0, 1.3,1.9,1.8, {noShadow:true});
+box(gFurn, mats.white, 21.05, 2.55, 20.0, 1.3,1.9,1.8, {noShadow:true});
 
-// ---- sofa opposite, 6'8" viewing distance
-slab(gFurn, mats.fabric, 19.0, 21.3, 21.8, 27.3, 0.35, 1.35, {solid:true});
-slab(gFurn, mats.fabric, 21.0, 21.3, 21.9, 27.3, 1.35, 2.75, {noShadow:true});
-slab(gFurn, mats.fabric, 19.0, 21.3, 21.9, 21.9, 1.35, 2.2, {noShadow:true});
-slab(gFurn, mats.fabric, 19.0, 26.7, 21.9, 27.3, 1.35, 2.2, {noShadow:true});
-for(let i=0;i<3;i++) slab(gFurn, mats.linen, 19.1, 21.95+i*1.78, 21.0, 23.6+i*1.78, 1.35, 1.65, {noShadow:true});
-rug(13.2, 21.2, 19.4, 27.4, mats.offwhite);
-box(gFurn, mats.oakDark, 15.4, 0.75, 24.3, 2.6,1.5,3.4);          // coffee table
-box(gFurn, mats.green, 15.4, 1.75, 24.3, 0.7,0.5,0.7, {noShadow:true});
+// ---- sofa opposite on the NORTH long side (the daughter's bedroom wall),
+// still 6'8" from the screen. Backrest against the wall, so it faces +X.
+slab(gFurn, mats.fabric, 11.20, 21.3, 14.00, 27.3, 0.35, 1.35, {solid:true});
+slab(gFurn, mats.fabric, 11.10, 21.3, 12.00, 27.3, 1.35, 2.75, {noShadow:true});
+slab(gFurn, mats.fabric, 11.10, 21.3, 14.00, 21.9, 1.35, 2.2, {noShadow:true});
+slab(gFurn, mats.fabric, 11.10, 26.7, 14.00, 27.3, 1.35, 2.2, {noShadow:true});
+for(let i=0;i<3;i++) slab(gFurn, mats.linen, 12.00, 21.95+i*1.78, 13.90, 23.6+i*1.78, 1.35, 1.65, {noShadow:true});
+rug(13.6, 21.2, 19.8, 27.4, mats.offwhite);
+box(gFurn, mats.oakDark, 17.6, 0.75, 24.3, 2.6,1.5,3.4);          // coffee table
+box(gFurn, mats.green, 17.6, 1.75, 24.3, 0.7,0.5,0.7, {noShadow:true});
 /* ---- PUJA UNIT — north-east corner of the hall, DEITY FACES WEST ------
    Against the hall's east wall (face at z = 7'6½") at its north end: the
    Ishan corner. The unit's front looks WEST (+Z), so you stand west of it
@@ -977,10 +985,10 @@ const SPEC = [
    ["Ceiling fan","48″ sweep", D2(4,4), null] ]],
 
  ["Drawing / dining · 11′ × 24′8″", [
-   ["TV unit","low run on the long wall · 4 closed box drawers", D3(6,1.4,1.5), [11.9,2.1,24.0]],
-   ["Television","55″, centre 4′4″ above floor, top of screen at 5′5″", D2(4.1,2.35), [12.6,6.1,24.0]],
-   ["Overhead box run","3 shuttered boxes, underside at 6′4″ — its solid bottom board keeps dust off the screen", D3(6,1.25,1.333), [12.7,8.2,24.0]],
-   ["Sofa","3-seater, sits 6′8″ from the screen", D3(6,2.8,2.75), [20.4,3.3,24.3]],
+   ["TV unit","low run on the SOUTH wall · 4 closed box drawers", D3(6,1.4,1.5), [21.1,2.1,24.0]],
+   ["Television","55″, centre 4′4″ above floor, top of screen at 5′5″", D2(4.1,2.35), [20.4,6.1,24.0]],
+   ["Overhead box run","3 shuttered boxes, underside at 6′4″ — its solid bottom board keeps dust off the screen", D3(6,1.25,1.333), [20.3,8.2,24.0]],
+   ["Sofa","3-seater on the NORTH wall, sits 6′8″ from the screen", D3(6,2.8,2.75), [12.6,3.3,24.3]],
    ["Coffee table","", D3(3.4,2.6,1.5), null],
    ["Dining table","seats 4; moved 1′0″ west to clear the puja", D3(4,3,2.45), [16.5,3.0,12.5]],
    ["Dining chairs × 4","seat at 1′5″", D3(1.5,1.45,2.9), null],
@@ -1065,6 +1073,109 @@ dimLine(0,0, 0,32, "32'0\"  overall", -4.5);
 dimLine(11,32, 22,32, "11'0\"  hall", 4.0);
 dimLine(33,19, 33,32, "13'0\"  master", 4.5);
 
+/* ===================== SPACE USED vs SPACE LEFT ======================= */
+/* A chain of floor dimensions per room. Every segment is either a piece of
+   furniture (dark chip) or the clear floor left over (teal chip), and the
+   chain adds up to the room's real inside face-to-face size — which is
+   about 5" less than the 11' and 13' on the builder's plan, because those
+   are measured wall-centre to wall-centre.
+   Chips carry the figure only, never a name: a name wide enough to read
+   overruns a 2'0" segment and collides with its neighbour. The colour says
+   used or left, and "Furniture sizes on model" gives the names.           */
+const gSpace = new THREE.Group(); gSpace.visible=false; scene.add(gSpace);
+const measure = document.createElement('canvas').getContext('2d');
+
+function spaceChip(text, x, z, free, ax){
+  const fs=46, pad=26, h=92;
+  measure.font='700 '+fs+'px ui-monospace,monospace';
+  const w = Math.ceil(measure.measureText(text).width) + pad*2;
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const g=c.getContext('2d');
+  g.fillStyle = free ? 'rgba(63,107,95,.95)' : 'rgba(40,43,47,.95)';
+  roundRect(g,0,0,w,h,16); g.fill();
+  g.fillStyle='#fff'; g.font='700 '+fs+'px ui-monospace,monospace';
+  g.textAlign='center'; g.textBaseline='middle'; g.fillText(text, w/2, h/2+2);
+  const t=new THREE.CanvasTexture(c); t.anisotropy=8;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  const bh=1.05, bw=(w/h)*bh;
+  sp.position.set(x, 0.6, z); sp.scale.set(bw,bh,1);
+  sp.renderOrder=1001; sp.userData.base=[bw,bh];
+  sp.userData.ax=ax; sp.userData.home=[x,z];     // for the de-collision pass
+  gSpace.add(sp);
+}
+
+const LN_USED = new THREE.LineBasicMaterial({color:0x2a2d31});
+const LN_FREE = new THREE.LineBasicMaterial({color:0x3f6b5f});
+
+/** axis:'x'|'z' · at: the other coordinate · segs: [from, to, isFree] */
+function spaceChain(axis, at, segs){
+  const horiz = axis==='x', Y=0.09;
+  const P = v => horiz ? new THREE.Vector3(v,Y,at) : new THREE.Vector3(at,Y,v);
+  const T = v => horiz ? [new THREE.Vector3(v,Y,at-0.42), new THREE.Vector3(v,Y,at+0.42)]
+                       : [new THREE.Vector3(at-0.42,Y,v), new THREE.Vector3(at+0.42,Y,v)];
+  for(const [a,b,free] of segs){
+    const m = free ? LN_FREE : LN_USED;
+    gSpace.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(a),P(b)]), m));
+    gSpace.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(T(a)), m));
+    gSpace.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(T(b)), m));
+    if(Math.abs(b-a) < 0.72) continue;              // too short to carry a chip
+    const mid=(a+b)/2;
+    spaceChip(FTIN(Math.abs(b-a)), horiz?mid:at, horiz?at:mid, free, axis);
+  }
+}
+
+// --- son · 10'6" x 10'7" inside -----------------------------------------
+spaceChain('x', 6.6, [[0.30,2.30,false],[2.30,8.79,true],[8.79,10.79,false]]);
+spaceChain('z', 3.9, [[5.21,9.30,true],[9.30,15.55,false],[15.55,15.79,true]]);
+// --- daughter -----------------------------------------------------------
+spaceChain('x', 23.4, [[0.35,6.60,false],[6.60,10.79,true]]);
+spaceChain('z', 9.9,  [[21.21,25.00,true],[25.00,29.00,false],
+                       [29.00,29.70,true],[29.70,31.70,false]]);
+// --- master · two chains: the workstation row and the bed row -----------
+spaceChain('x', 22.4, [[22.21,24.21,false],[24.21,29.20,true],[29.20,32.70,false]]);
+spaceChain('x', 28.6, [[22.21,24.21,false],[24.21,25.90,true],
+                       [25.90,30.90,false],[30.90,32.70,true]]);
+spaceChain('z', 27.6, [[19.21,25.10,true],[25.10,31.60,false],[31.60,31.70,true]]);
+// --- hall ---------------------------------------------------------------
+spaceChain('x', 24.3, [[11.21,14.00,false],[14.00,20.35,true],[20.35,21.79,false]]);
+spaceChain('z', 16.5, [[7.54,11.00,true],[11.00,14.00,false],[14.00,22.60,true],
+                       [22.60,26.00,false],[26.00,31.70,true]]);
+// --- kitchen · the working aisle ---------------------------------------
+spaceChain('x', 7.0,  [[22.21,27.00,true],[27.00,29.10,false],[29.10,29.50,true]]);
+spaceChain('z', 28.0, [[3.30,9.60,false],[9.60,13.79,true]]);
+
+/* Where two chains cross, their chips land on top of each other and neither
+   figure can be read. Rather than hand-placing twenty-odd labels, nudge them
+   apart: each chip slides along its own chain's PERPENDICULAR, which is the
+   same thing a draughtsman does when two dimension strings meet. Sized for
+   the Top plan view, where the sprite rescale is at its 1.5 ceiling.        */
+(function spreadChips(){
+  const K=1.5, DRIFT=1.6, STEP=0.18;
+  const chips = gSpace.children.filter(c=>c.isSprite);
+  for(let pass=0; pass<60; pass++){
+    let moved=false;
+    for(let i=0;i<chips.length;i++) for(let j=i+1;j<chips.length;j++){
+      const A=chips[i], B=chips[j];
+      const ox=(A.userData.base[0]+B.userData.base[0])*K/2 - Math.abs(A.position.x-B.position.x);
+      const oz=(A.userData.base[1]+B.userData.base[1])*K/2 - Math.abs(A.position.z-B.position.z);
+      if(ox<=0.02 || oz<=0.02) continue;              // already clear on one axis
+      for(const C of [A,B]){
+        const O = (C===A) ? B : A;
+        if(C.userData.ax==='x'){
+          const d = Math.sign(C.position.z-O.position.z) || (C===A?1:-1);
+          const nz = C.position.z + d*STEP;
+          if(Math.abs(nz-C.userData.home[1])<=DRIFT){ C.position.z=nz; moved=true; }
+        }else{
+          const d = Math.sign(C.position.x-O.position.x) || (C===A?1:-1);
+          const nx = C.position.x + d*STEP;
+          if(Math.abs(nx-C.userData.home[0])<=DRIFT){ C.position.x=nx; moved=true; }
+        }
+      }
+    }
+    if(!moved) break;
+  }
+})();
+
 /* ===================== CAMERA PRESETS ================================= */
 const VIEWS = {
   dollhouse:{p:[ -4, 58, 60], t:[16.5, 0, 18]},
@@ -1074,7 +1185,7 @@ const VIEWS = {
   bedNW    :{p:[ -9, 19, 13], t:[ 5.5, 2.5, 26.5]},   // sees her desk + wardrobe
   bedSW    :{p:[ 11, 21,  7], t:[27.5, 2.5, 26.5]},   // sees the workstation + attached toilet
   lobbyS   :{p:[ 15, 11, 26], t:[23.8, 3.0, 15.0]},   // the new wash basin
-  hall     :{p:[ 41, 20, 45], t:[16.5, 2.5, 20]},     // sees the TV wall head-on
+  hall     :{p:[ -8, 20, 45], t:[16.5, 2.5, 20]},     // sees the TV wall head-on, from the north
   puja     :{p:[15.5, 6.0, 15], t:[12.4, 3.0,  8.6]},   // stands west of it, looking EAST
   kitch    :{p:[ 14, 17, 26], t:[26.5, 2.5,  8]},
   balcNE   :{p:[ 16, 14,-14], t:[ 5.5, 2,  3]},
@@ -1116,6 +1227,7 @@ document.getElementById('tLabels').onchange= e=> gLbl.visible  = e.target.checke
 document.getElementById('tDims').onchange  = e=> gDim.visible  = e.target.checked;
 document.getElementById('tCleat').onchange = e=> gCleat.visible= e.target.checked;
 document.getElementById('tSize').onchange   = e=> gSize.visible = e.target.checked;
+document.getElementById('tSpace').onchange  = e=> gSpace.visible= e.target.checked;
 let spin=false;
 document.getElementById('tFans').onchange  = e=> spin = e.target.checked;
 
@@ -1165,7 +1277,7 @@ walkOv.onclick=()=>{
 };
 plc.addEventListener('lock',  ()=>{ walking=true; controls.enabled=false;
   cross.style.display='block'; cutPlane.constant=CH+1;
-  gLbl.visible=false; gDim.visible=false; gSize.visible=false;
+  gLbl.visible=false; gDim.visible=false; gSize.visible=false; gSpace.visible=false;
   document.getElementById('read').innerHTML='Walking · <b>WASD</b> to move · <b>Esc</b> to exit'; });
 plc.addEventListener('unlock',()=>{ exitWalk(); });
 function exitWalk(){
@@ -1173,6 +1285,7 @@ function exitWalk(){
   gLbl.visible=document.getElementById('tLabels').checked;
   gDim.visible=document.getElementById('tDims').checked;
   gSize.visible=document.getElementById('tSize').checked;
+  gSpace.visible=document.getElementById('tSpace').checked;
   cutPlane.constant=parseFloat(cut.value);
   setNav(navMode);
 }
@@ -1200,7 +1313,7 @@ function tick(){
   if(spin) fans.forEach(f=>f.rotation.y += dt*7);
 
   // labels: scale with distance so they stay readable but never swamp a close-up
-  for(const g of [gLbl,gDim,gSize]) for(const s of g.children){
+  for(const g of [gLbl,gDim,gSize,gSpace]) for(const s of g.children){
     if(!s.userData.base) continue;
     const k = Math.max(0.30, Math.min(1.5, camera.position.distanceTo(s.position)/42));
     s.scale.set(s.userData.base[0]*k, s.userData.base[1]*k, 1);

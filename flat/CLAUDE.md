@@ -190,25 +190,41 @@ This clash was found while drawing the elevations and is fixed in both files.
 Wardrobe bays: HANGING full rod 6′0″ · HANGING full rod 6′0″ · 6 SHELVES ·
 4 DRAWERS with lockable top · SHORT HANG at 3′11″ + 2 shelves over.
 
-Clearances checked: 2′ walkway between wardrobe and bed, chair clear of the bed, clean
-paths from both doors.
+Clearances, measured off the model by the new space layer — **not** the 2′0″ claimed in
+earlier drafts: the gap between the wardrobe and the bed is **1′8″** carcass to bed base,
+about **1′7″** once the shutter stands 1″ proud. On the other side of the bed there is 1′10″.
+The chair is clear of the bed by 1′7″, and the paths from both doors are clean. 1′8″ is
+walkable but it is not generous; moving the bed 4″ south would buy a true 2′0″ and still
+leave 1′6″ on the far side.
 
 ## Drawing / dining — 11′ × 24′8″
 
 | Item | W × D × H | Notes |
 |---|---|---|
-| TV unit | 6′0″ × 1′4″ × 1′6″ | Low run on the **long** wall. 4 closed box drawers |
+| TV unit | 6′0″ × 1′4″ × 1′6″ | Low run on the **south** long wall. 4 closed box drawers |
 | Television | 55″ | Centre 4′4″ above floor, top of screen at 5′5″ |
 | Overhead box run | 6′0″ × 1′3″ × 1′4″ | Underside at 6′4″. 3 shuttered boxes, solid bottom panel |
-| Sofa | 6′0″ × 2′10″ × 2′9″ | 3-seater, **6′8″ from the screen** |
+| Sofa | 6′0″ × 2′10″ × 2′9″ | 3-seater on the **north** long wall, **6′8″ from the screen** |
 | Coffee table | 3′5″ × 2′7″ × 1′6″ | |
 | Dining table | 4′0″ × 3′0″ × 2′5″ | Seats 4 |
 | Dining chairs × 4 | 1′6″ × 1′5″ × 2′11″ | Seat at 1′5″ |
 | Shoe cabinet | 1′11″ × 1′6″ × 2′7″ | Beside the front door |
 | Ceiling fans × 2 | 48″ sweep | |
 
-The TV is on the long wall, not the end wall, because the east balcony is behind the sofa
-— the screen never faces daylight.
+**Which wall the TV is on.** The owner asked for the sofa on the left and the TV on the
+right, as the Top plan reads them: left is north, right is south. So the **TV is on the
+south wall, against the master bedroom**, and the **sofa is on the north wall, against the
+daughter's bedroom**. This is the mirror of the first two drafts — do not swap it back.
+
+It is still on a long wall, not the end wall, because the east balcony is at the end: the
+screen never faces daylight. Across the hall the chain reads sofa 2′9″ · clear 6′4″ ·
+TV unit 1′5″, and the screen is 6′8″ from the front of the sofa.
+
+**Worth knowing:** the TV now backs onto the master bedroom instead of the daughter's.
+Late-night sound goes to the parents' wall rather than to a seven-year-old's, which is
+probably the right way round, but both walls are plain masonry with no insulation. The
+site check about whether the hall wall can carry a 55″ bracket now applies to the
+**master bedroom wall**.
 
 **Boxes below and above, both closed.** The low run holds four box drawers. The overhead run
 replaces the three open floating boxes of the earlier draft: three shuttered compartments,
@@ -365,6 +381,14 @@ Hard-won details. Breaking these reintroduces bugs that were already fixed once.
   right, `☰ Controls` bottom-left to bring it back, auto-folds after a room jump. The
   sticky header background must be opaque or content ghosts through it.
 - **CDN.** Three.js comes from unpkg via importmap. Keep it — it is the allowed host.
+- **Space layer** (`gSpace`, checkbox "Space used & left", off by default). Per room, a chain
+  of floor dimensions where every segment is either furniture (dark chip) or the clear floor
+  left over (teal chip), and the chain adds up to the room's real inside face-to-face size.
+  Two rules learned the hard way: the chip carries **the figure only, never a name** — a name
+  wide enough to read overruns a 2′0″ segment and collides with its neighbour; and where two
+  chains cross, a **de-collision pass** (`spreadChips`) slides each chip along its own chain's
+  perpendicular until nothing overlaps, sized for the Top plan view where the sprite rescale
+  sits at its 1.5 ceiling. Hand-placing the labels does not survive the next layout change.
 
 ## Verification
 
