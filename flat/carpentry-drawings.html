@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carpentry drawings</title>
+<meta name="claude:search" content="Shop drawings for the carpentry in a 1460 sqft 3BHK flat. Scaled, dimensioned front elevations of three full-height wardrobes, three floating French-cleat desks, a TV unit, kitchen counters and a basin vanity, plus a finishes and colour schedule, hardware list, quantities for quoting and site checks to make before cutting. A printable working document to go through with a carpenter, like an interior contractor's drawing set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Shop-drawing set: white sheets on a board, ink line work, drafting-blue
+   dimensions, ochre only where it stands for real oak. Single theme — this
+   document is made to be printed and marked up on site. */
+:root{
+  color-scheme: light;
+  --board:#e4e2dd;
+  --paper:#ffffff;
+  --ink:#15171a;
+  --ink2:#5d646c;
+  --ink3:#8b9199;
+  --rule:#d4d7db;
+  --rule2:#eceef0;
+  --blue:#2b4c7e;          /* dimension lines + figures */
+  --ochre:#a9763a;         /* oak / woodgrain */
+  --flag:#a8392c;          /* must-check-on-site */
+  --disp:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--board); color:var(--ink);
+  font-family:var(--body); font-size:14px; line-height:1.55;
+  padding:22px 16px 60px;
+  font-variant-numeric:tabular-nums;
+}
+.set{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* ---------- sheet ---------- */
+.sheet{
+  background:var(--paper); border:1px solid var(--rule);
+  box-shadow:0 1px 3px rgba(20,22,25,.07), 0 10px 28px rgba(20,22,25,.06);
+  padding:26px 28px 24px; position:relative;
+}
+.tblock{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;
+  border-bottom:2px solid var(--ink); padding-bottom:9px; margin-bottom:20px;
+}
+.tblock .no{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;
+  background:var(--ink);color:#fff;padding:2px 7px;border-radius:2px;
+}
+.tblock h2{
+  font-family:var(--disp);font-weight:700;font-size:20px;margin:0;
+  letter-spacing:-.005em;text-wrap:balance;flex:1 1 auto;
+}
+.tblock .meta{font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.03em}
+
+h3{font-family:var(--disp);font-weight:700;font-size:14.5px;margin:26px 0 10px;letter-spacing:.005em}
+h3:first-of-type{margin-top:0}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:14.5px;color:var(--ink2);max-width:62ch}
+small{font-size:11.5px;color:var(--ink2);line-height:1.5}
+
+/* ---------- cover ---------- */
+.cover h1{
+  font-family:var(--disp);font-weight:700;font-size:clamp(26px,5vw,38px);
+  line-height:1.06;margin:0 0 4px;letter-spacing:-.015em;text-wrap:balance;
+}
+.cover .sub{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.06em;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:18px 0 0}
+.facts div{background:var(--paper);padding:10px 12px}
+.facts dt{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--ink3);font-weight:600}
+.facts dd{margin:3px 0 0;font-family:var(--mono);font-size:13px;font-weight:500}
+
+/* ---------- callout ---------- */
+.note{
+  border-left:3px solid var(--flag); background:#fbf5f4;
+  padding:11px 14px; margin:14px 0; font-size:13px; max-width:66ch;
+}
+.note b{color:var(--flag)}
+.note.blue{border-color:var(--blue);background:#f3f6fb}
+.note.blue b{color:var(--blue)}
+
+/* ---------- palette ---------- */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.chip{border:1px solid var(--rule);display:flex;flex-direction:column}
+.chip .sw{height:62px;border-bottom:1px solid var(--rule)}
+.chip .tx{padding:8px 10px 10px}
+.chip .nm{font-weight:600;font-size:12.5px;line-height:1.3}
+.chip .us{font-size:10.5px;color:var(--ink2);line-height:1.45;margin-top:3px}
+.chip .hx{font-family:var(--mono);font-size:9.5px;color:var(--ink3);margin-top:5px;letter-spacing:.04em}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 6px}
+th{
+  text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--ink3);font-weight:600;border-bottom:1.5px solid var(--ink);padding:0 10px 6px 0;
+}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule2);vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
+td.n{font-family:var(--mono);font-weight:500;color:var(--blue);white-space:nowrap;text-align:right}
+td.q{font-family:var(--mono);white-space:nowrap}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:none;font-weight:600;padding-top:9px}
+.scroll{overflow-x:auto}
+
+/* ---------- drawings ---------- */
+.dwg{margin:0 0 6px}
+.dwg + .dwgcap{margin:-2px 0 24px}
+.dwgcap{font-size:11.5px;color:var(--ink2);line-height:1.5;max-width:66ch}
+.dwgcap b{color:var(--ink);font-weight:600}
+svg{display:block;max-width:100%;height:auto}
+.elevwrap{overflow-x:auto;padding-bottom:4px}
+
+ul{margin:0 0 12px;padding-left:18px;max-width:66ch}
+li{margin-bottom:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--ink2);margin:10px 0 0}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border:1px solid var(--rule);display:inline-block}
+
+footer{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--ink3);padding:4px 0 0}
+
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .set{max-width:none;gap:0}
+  .sheet{box-shadow:none;border:none;padding:14mm 12mm;page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto}
+  @page{size:A4 portrait;margin:8mm}
+}
+@media (max-width:560px){ .sheet{padding:18px 16px} }
+</style>
+</head>
+<body>
+<div class="set">
+
+<!-- ================= SHEET 1 — COVER ================= -->
+<section class="sheet cover">
+  <h1>Carpentry &amp; finishes</h1>
+  <p class="sub">3 BHK WEST · 1460 SQFT · 1ST OF 4 FLOORS</p>
+  <p class="lead">Front elevations, materials and quantities for the joinery. Go through
+     this with the carpenter before anything is cut. The companion 3D model shows the
+     same design in the room; this set is the buildable version of it.</p>
+
+  <div class="facts">
+    <div><dt>Entrance faces</dt><dd>West</dd></div>
+    <div><dt>Balconies face</dt><dd>East</dd></div>
+    <div><dt>N &amp; S setback</dt><dd>3′0″</dd></div>
+    <div><dt>Clear ceiling</dt><dd>9′6″ *</dd></div>
+    <div><dt>Carpet area</dt><dd>≈1056 sqft</dd></div>
+    <div><dt>Cooling</dt><dd>Fans only</dd></div>
+  </div>
+
+  <div class="note"><b>* Ceiling height is assumed.</b> Every wardrobe and loft in this set is
+    sized from it. Measure floor to slab soffit in all three bedrooms before cutting, and tell
+    me if it is not 9′6″ — the shutter and loft heights change with it.</div>
+
+  <h3>What drives this design</h3>
+  <ul>
+    <li><b>The flat is dark.</b> A 3′ gap to four-storey blocks on both north and south means
+        those windows give reflected light only. The two east balconies are the real light
+        source, so every finish is pale and every desk gets its own light.</li>
+    <li><b>No air-conditioning.</b> West and south are shaded by the neighbouring blocks.
+        Ceiling fans throughout; no ducting, no AC cut-outs in any loft.</li>
+    <li><b>Everything on the desks is removable.</b> All three desks hang on French cleat
+        rails so they can be slid along a wall, lifted off, and re-hung in another room.</li>
+    <li><b>Nothing may block a balcony.</b> No tall unit within 3′ of either slider.</li>
+  </ul>
+
+  <h3>Drawing conventions</h3>
+  <p><small>All dimensions in feet and inches. Dimensions are figured — <b>do not scale from
+     the drawings</b>. Elevations are seen square-on from inside the room. Depths are given in
+     the notes under each drawing, not on the elevation. Carcass sizes are finished sizes;
+     allow for edge banding.</small></p>
+</section>
+
+<!-- ================= SHEET 2 — FINISHES ================= -->
+<section class="sheet">
+  <div class="tblock">
+    <span class="no">SHEET 02</span><h2>Finishes and colour</h2>
+    <span class="meta">SCHEDULE</span>
+  </div>
+
+  <div class="note"><b>These chips are screen colours, not samples.</b> I cannot give you
+    photographs or laminate codes that are real. Take this sheet to the dealer, pull physical
+    samples against it, and approve them in daylight on site — the flat is dark, and a laminate
+    that looks warm in a showroom reads grey here.</div>
+
+  <div class="pal" id="pal"></div>
+
+  <h3>Where each finish goes</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Element</th><th>Finish</th><th>Notes</th></tr></thead>
+    <tbody id="finishWhere"></tbody>
+  </table></div>
+
+  <h3>Boards and edges</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Use</th><th>Board</th><th class="n">Thk</th></tr></thead>
+    <tbody id="boards"></tbody>
+  </table></div>
+</section>
+
+<!-- ================= SHEET 3+ — ELEVATIONS (built by script) ========= -->
+<div id="sheets"></div>
+
+<!-- ================= HARDWARE ================= -->
+<section class="sheet">
+  <div class="tblock">
+    <span class="no">SHEET 10</span><h2>Hardware and fittings</h2>
+    <span class="meta">SCHEDULE</span>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Spec</th><th class="n">Qty</th></tr></thead>
+    <tbody id="hw"></tbody>
+  </table></div>
+
+  <h3>The French cleat rails</h3>
+  <p>This is the one detail most carpenters will want explained, because it is what makes the
+     desks movable. It is simple joinery, not a fitting you buy.</p>
+  <div class="elevwrap"><div class="dwg" id="cleatDetail"></div></div>
+  <p class="dwgcap"><b>Section through a rail.</b> A 4″ strip of 19 mm BWP ply, ripped down its
+     length at 45°. The lower half screws to the wall through the masonry at 16″ centres; the
+     upper half is glued and screwed to the back of the desk or shelf and simply drops onto it.
+     Load pulls the joint tighter. A rung is cut to the full run length so a unit can slide
+     sideways anywhere along it, and lift off without tools.</p>
+  <div class="note blue"><b>Fix into masonry, not into plaster.</b> Each rung carries a desk
+    plus a person leaning on it. Use 8 mm sleeve anchors, minimum four per rung, never plastic
+    plugs in the plaster skim.</div>
+</section>
+
+<!-- ================= QUANTITIES ================= -->
+<section class="sheet">
+  <div class="tblock">
+    <span class="no">SHEET 11</span><h2>Quantities for quoting</h2>
+    <span class="meta">BILL OF WORK</span>
+  </div>
+  <p class="lead">Wardrobes are measured the way carpenters here quote them — square feet of
+     front elevation, loft included. Everything else is per running foot or per unit.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Where</th><th class="n">Size</th><th class="n">Qty</th></tr></thead>
+    <tbody id="qty"></tbody>
+  </table></div>
+  <div class="note"><b>Ask for the rate split.</b> Get carcass, shutter, hardware and finishing
+    priced separately. A single per-square-foot number hides which of the four is being cut.</div>
+</section>
+
+<!-- ================= SITE CHECKS ================= -->
+<section class="sheet">
+  <div class="tblock">
+    <span class="no">SHEET 12</span><h2>Check on site before cutting</h2>
+    <span class="meta">ACTION LIST</span>
+  </div>
+  <p class="lead">Each of these changes a dimension in this set. Walk the flat with a tape and
+     settle all of them in one visit.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Check</th><th>Why it matters</th></tr></thead>
+    <tbody id="checks"></tbody>
+  </table></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script>
+/* =====================================================================
+   One renderer draws every elevation. Geometry is in FEET, origin at the
+   bottom-left of the unit; the renderer flips Y and adds dimension chains.
+   ===================================================================== */
+const PPF = 46;                 // pixels per foot on screen
+const PAD = {l:92, r:26, t:34, b:62};
+const C = { ink:"#15171a", ink2:"#5d646c", ink3:"#8b9199", blue:"#2b4c7e",
+            rule:"#d4d7db", white:"#f4f1ec", oak:"#d8b887", carcass:"#e8e4dc",
+            stone:"#7b8086", glass:"#dbe6ea", frost:"#e6ecea", dark:"#2a2d31",
+            cleat:"#b08d57", flag:"#a8392c" };
+
+const IN = v => { const n=Math.round(v*12); return Math.floor(n/12)+"′"+(n%12)+"″"; };
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function elevation(spec){
+  const W = spec.W, H = spec.H;
+  const w = W*PPF, h = H*PPF;
+  const padR = spec.padR || PAD.r;
+  const vw = w + PAD.l + padR, vh = h + PAD.t + PAD.b;
+  const X = x => PAD.l + x*PPF;
+  const Y = y => PAD.t + (H - y)*PPF;
+  let o = `<svg viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}" role="img" aria-label="${esc(spec.title)}">`;
+
+  // outline of the unit
+  o += `<rect x="${X(0)}" y="${Y(H)}" width="${w}" height="${h}" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/>`;
+
+  // cleat rungs — a thick blue bar, the thing that makes this design work
+  for(const k of (spec.cleats||[])){
+    o += `<rect x="${X(k.x0)}" y="${Y(k.y)-3}" width="${(k.x1-k.x0)*PPF}" height="6" fill="${C.cleat}" stroke="${C.ink}" stroke-width="0.8"/>`;
+  }
+  // parts
+  for(const p of (spec.parts||[])){
+    const px=X(p.x), py=Y(p.y+p.h), pw=p.w*PPF, ph=p.h*PPF;
+    o += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${p.fill||C.white}" `
+       + `stroke="${p.stroke||C.ink}" stroke-width="${p.lw||0.9}"${p.dash?` stroke-dasharray="${p.dash}"`:""}/>`;
+    if(p.label && ph>15 && pw>26){
+      const cy = (p.la==='low') ? py+ph-26 : py+ph/2;
+      o += `<text x="${px+pw/2}" y="${cy+(p.sub?-2:4)}" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" `
+         + `font-size="10" font-weight="600" fill="${p.tx||C.ink2}">${esc(p.label)}</text>`;
+      if(p.sub) o += `<text x="${px+pw/2}" y="${cy+11}" text-anchor="middle" font-family="IBM Plex Mono,monospace" `
+         + `font-size="8.5" fill="${C.ink3}">${esc(p.sub)}</text>`;
+    }
+  }
+  // hanging rods etc.
+  for(const r of (spec.rods||[])){
+    o += `<line x1="${X(r.x0)}" y1="${Y(r.y)}" x2="${X(r.x1)}" y2="${Y(r.y)}" stroke="${C.ink2}" stroke-width="3" stroke-linecap="round"/>`;
+    o += `<text x="${X((r.x0+r.x1)/2)}" y="${Y(r.y)-6}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="${C.ink3}">${esc(r.t||"rod")}</text>`;
+  }
+  // free text marks
+  for(const m of (spec.marks||[])){
+    o += `<text x="${X(m.x)}" y="${Y(m.y)}" text-anchor="${m.a||"middle"}" font-family="IBM Plex Sans,sans-serif" `
+       + `font-size="9.5" font-weight="${m.b?600:400}" fill="${m.c||C.ink2}">${esc(m.t)}</text>`;
+  }
+
+  // ---- margin notes with leader lines ----------------------------------
+  for(const n of (spec.notesR||[])){
+    const yy=Y(n.y), lx=X(W)+10;
+    o += `<line x1="${X(n.from!==undefined?n.from:W)}" y1="${yy}" x2="${lx-4}" y2="${yy}" stroke="${C.ink3}" stroke-width=".7" stroke-dasharray="3 2"/>`
+       + `<circle cx="${X(n.from!==undefined?n.from:W)}" cy="${yy}" r="2" fill="${C.ink3}"/>`
+       + `<text x="${lx}" y="${yy+3.5}" font-family="IBM Plex Sans,sans-serif" font-size="10.5" `
+       + `font-weight="${n.c===C.flag?600:400}" fill="${n.c||C.ink2}">${esc(n.t)}</text>`;
+  }
+
+  // ---- dimension chains -------------------------------------------------
+  const tick = (x,y)=>`<line x1="${x-4}" y1="${y+4}" x2="${x+4}" y2="${y-4}" stroke="${C.blue}" stroke-width="1.1"/>`;
+  // horizontal, below
+  (spec.hdims||[]).forEach((row,ri)=>{
+    const yy = PAD.t + h + 20 + ri*22;
+    for(const d of row){
+      const x0=X(d.a), x1=X(d.b);
+      o += `<line x1="${x0}" y1="${yy}" x2="${x1}" y2="${yy}" stroke="${C.blue}" stroke-width="1.1"/>`
+         + tick(x0,yy) + tick(x1,yy)
+         + `<line x1="${x0}" y1="${PAD.t+h}" x2="${x0}" y2="${yy+5}" stroke="${C.blue}" stroke-width=".5" stroke-dasharray="2 2"/>`
+         + `<line x1="${x1}" y1="${PAD.t+h}" x2="${x1}" y2="${yy+5}" stroke="${C.blue}" stroke-width=".5" stroke-dasharray="2 2"/>`
+         + `<text x="${(x0+x1)/2}" y="${yy-5}" text-anchor="middle" font-family="IBM Plex Mono,monospace" `
+         + `font-size="10" font-weight="600" fill="${C.blue}">${esc(d.t!==undefined?d.t:IN(d.b-d.a))}</text>`;
+    }
+  });
+  // vertical, to the left
+  const vtick=(x,y)=>`<line x1="${x-4}" y1="${y+4}" x2="${x+4}" y2="${y-4}" stroke="${C.blue}" stroke-width="1.1"/>`;
+  (spec.vdims||[]).forEach((col,ci)=>{
+    const xx = PAD.l - 22 - ci*26;
+    for(const d of col){
+      const y0=Y(d.a), y1=Y(d.b);
+      o += `<line x1="${xx}" y1="${y0}" x2="${xx}" y2="${y1}" stroke="${C.blue}" stroke-width="1.1"/>`
+         + vtick(xx,y0) + vtick(xx,y1)
+         + `<line x1="${xx-5}" y1="${y0}" x2="${X(0)}" y2="${y0}" stroke="${C.blue}" stroke-width=".5" stroke-dasharray="2 2"/>`
+         + `<line x1="${xx-5}" y1="${y1}" x2="${X(0)}" y2="${y1}" stroke="${C.blue}" stroke-width=".5" stroke-dasharray="2 2"/>`
+         + `<text transform="translate(${xx-6},${(y0+y1)/2}) rotate(-90)" text-anchor="middle" `
+         + `font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600" fill="${C.blue}">`
+         + `${esc(d.t!==undefined?d.t:IN(d.b-d.a))}</text>`;
+    }
+  });
+  // floor line
+  o += `<line x1="${X(0)-20}" y1="${Y(0)}" x2="${X(W)+14}" y2="${Y(0)}" stroke="${C.ink}" stroke-width="1.8"/>`;
+  o += `<text x="${X(W)+14}" y="${Y(0)+12}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="${C.ink3}">FFL</text>`;
+  o += `</svg>`;
+  return o;
+}
+
+/* ---------- helper: split a run into n equal bays ---------- */
+const bays = (W,n) => Array.from({length:n},(_,i)=>({x:W/n*i, w:W/n, i}));
+
+/* =====================================================================
+   WARDROBE GENERATOR — all three are built the same way
+   kick 4" · shutters · 1" reveal · loft 1'8" · cap 3"   (total 9'5")
+   ===================================================================== */
+const KICK=4/12, REVEAL=1/12, LOFT=20/12, CAP=3/12;
+function wardrobe({W,H,n,inner,loftLabel}){
+  const shutH = H - KICK - REVEAL - LOFT - CAP;
+  const parts=[{x:0,y:0,w:W,h:KICK,fill:C.carcass,label:"",stroke:C.ink}];
+  const b=bays(W,n);
+  b.forEach((s,i)=>{
+    parts.push({x:s.x+0.02,y:KICK,w:s.w-0.04,h:shutH,
+      fill:(i%2===0)?C.white:C.oak, label:inner[i].t, sub:inner[i].s, la:'low'});
+    parts.push({x:s.x+0.02,y:KICK+shutH+REVEAL,w:s.w-0.04,h:LOFT,fill:C.white});
+  });
+  parts.push({x:0,y:H-CAP,w:W,h:CAP,fill:C.carcass});
+  const loftMark={x:W/2, y:KICK+shutH+REVEAL+LOFT/2-0.08, t:loftLabel, c:C.ink2, b:1};
+  return {parts, shutH, loftMark,
+    vdims:[[{a:0,b:KICK,t:'4"'},{a:KICK,b:KICK+shutH},{a:KICK+shutH+REVEAL,b:H-CAP}],
+           [{a:0,b:H,t:IN(H)+" overall"}]],
+    hdims:[ b.map(s=>({a:s.x,b:s.x+s.w})), [{a:0,b:W,t:IN(W)+" wall to wall"}] ]};
+}
+function wardrobeSpec(o){
+  const g = wardrobe(o);
+  return {W:o.W,H:o.H,title:o.title,parts:g.parts,rods:o.rods||[],
+          marks:[g.loftMark].concat(o.marks||[]), vdims:g.vdims,hdims:g.hdims};
+}
+
+/* =====================================================================
+   THE DRAWINGS
+   ===================================================================== */
+const SH=[];
+
+/* ---- 3. SON ---- */
+const sonW = wardrobeSpec({ W:10+7/12, H:9+5/12, n:5, title:"Son's wardrobe",
+  loftLabel:"LOFT — seasonal, luggage",
+  inner:[ {t:"HANGING",s:"long, rod 6'0\""},
+          {t:"HANGING",s:"short, rod 3'9\""},
+          {t:"5 SHELVES",s:"books, school"},
+          {t:"4 DRAWERS",s:"+ shelf over"},
+          {t:"OPEN CUBBIES",s:"sports, bags"} ]});
+sonW.rods=[{x0:0.15,x1:1.95,y:6.0,t:"6'0\""},{x0:2.27,x1:4.07,y:3.75,t:"3'9\""}];
+
+const sonDesk = {
+  W:5.5, H:7.0, title:"Son's study wall",
+  parts:[
+    {x:0.75,y:2.33,w:4.0,h:0.17,fill:C.oak,label:"DESK  4'0\" x 2'0\" deep",tx:C.ink},
+    {x:0.9, y:1.71,w:3.6,h:0.62,fill:"#fff",stroke:C.ink3,dash:"4 3",label:"clear knee space",tx:C.ink3},
+    {x:1.0, y:5.2, w:3.5,h:0.17,fill:C.oak,label:"SHELF 3'6\"",tx:C.ink},
+    {x:1.0, y:6.33,w:3.5,h:0.17,fill:C.oak,label:"SHELF 3'6\"",tx:C.ink},
+    {x:1.4, y:5.0, w:2.3,h:0.14,fill:C.dark,label:"",stroke:C.ink}
+  ],
+  cleats:[{x0:0.25,x1:5.25,y:2.0},{x0:0.25,x1:5.25,y:2.45},{x0:0.25,x1:5.25,y:2.9},
+          {x0:0.25,x1:5.25,y:3.35},{x0:0.25,x1:5.25,y:4.6},{x0:0.25,x1:5.25,y:5.2}],
+  padR:238, marks:[],
+  notesR:[{y:6.42,from:4.5,t:"Shelf 3'6\""},
+          {y:5.28,from:4.5,t:"Shelf 3'6\" · LED task bar under"},
+          {y:4.00,from:5.25,t:"Spare rungs — shelf, pinboard, lamp"},
+          {y:2.50,from:4.75,t:"Desk 4'0\" x 2'0\" deep · top 2'6\""},
+          {y:2.00,from:5.25,t:"Cleat rail: 6 rungs, 2'0\" to 5'2\"",c:C.blue}],
+  vdims:[[{a:0,b:2.5,t:"desk top 2'6\""},{a:2.5,b:5.2,t:"2'8\""},{a:5.2,b:6.5,t:"1'4\""}]],
+  hdims:[[{a:0.25,b:5.25,t:"cleat run 5'0\""}],[{a:0.75,b:4.75,t:"desk 4'0\""}]]
+};
+
+/* ---- 4. DAUGHTER ---- */
+const dauW = wardrobeSpec({ W:10+6/12, H:9+5/12, n:5, title:"Daughter's wardrobe",
+  loftLabel:"LOFT — seasonal, outgrown",
+  inner:[ {t:"HANGING",s:"low rod 3'6\""},
+          {t:"HANGING",s:"low rod 3'6\" + 2 drw"},
+          {t:"5 SHELVES",s:"lower 3 at her reach"},
+          {t:"4 DRAWERS",s:"soft-close"},
+          {t:"OPEN CUBBIES",s:"toys, school bag"} ]});
+dauW.rods=[{x0:0.15,x1:1.93,y:3.5,t:"3'6\""},{x0:2.25,x1:4.03,y:3.5,t:"3'6\""}];
+dauW.marks.push({x:5.25,y:4.75,t:"everything she uses daily sits below 4'0\"",c:C.flag,b:1});
+
+const dauDesk = {
+  W:5.5, H:7.0, title:"Daughter's study wall",
+  parts:[
+    {x:0.75,y:1.91,w:4.0,h:0.17,fill:C.oak,label:"DESK TODAY  top 2'1\"",tx:C.ink},
+    {x:0.75,y:3.08,w:4.0,h:0.17,fill:"#fff",stroke:C.flag,dash:"5 3",label:"same desk at 3'4\" — age 12",tx:C.flag},
+    {x:1.0, y:4.4, w:3.6,h:0.17,fill:C.oak,label:"SHELF 3'7\"",tx:C.ink},
+    {x:1.4, y:4.22,w:2.3,h:0.14,fill:C.dark}
+  ],
+  cleats:[{x0:0.25,x1:5.25,y:1.58},{x0:0.25,x1:5.25,y:2.0},{x0:0.25,x1:5.25,y:2.45},
+          {x0:0.25,x1:5.25,y:2.9},{x0:0.25,x1:5.25,y:3.35},{x0:0.25,x1:5.25,y:4.4},
+          {x0:0.25,x1:5.25,y:5.0}],
+  padR:252, marks:[],
+  notesR:[{y:5.00,from:5.25,t:"Top rung 5'0\" — 7 rungs, 3\" apart",c:C.blue},
+          {y:4.48,from:4.6,t:"Shelf 3'7\" · LED task bar under"},
+          {y:3.33,from:4.75,t:"Same desk at 3'4\" — about age 12",c:C.flag},
+          {y:2.08,from:4.75,t:"Desk today · top 2'1\""},
+          {y:1.58,from:5.25,t:"Lowest rung 1'7\"",c:C.blue}],
+  vdims:[[{a:0,b:2.08,t:"desk top 2'1\""},{a:2.08,b:3.25,t:"grows to 3'4\""},{a:3.25,b:5.0,t:"1'9\""}]],
+  hdims:[[{a:0.25,b:5.25,t:"cleat run 5'0\""}],[{a:0.75,b:4.75,t:"desk 4'0\""}]]
+};
+
+/* ---- 5. MASTER ---- */
+const mstW = wardrobeSpec({ W:10+8/12, H:9+5/12, n:5, title:"Master wardrobe",
+  loftLabel:"LOFT — suitcases, bedding",
+  inner:[ {t:"HANGING",s:"full, rod 6'0\""},
+          {t:"HANGING",s:"full, rod 6'0\""},
+          {t:"6 SHELVES",s:"folded"},
+          {t:"4 DRAWERS",s:"+ lockable top"},
+          {t:"SHORT HANG",s:"+ 2 shelves over"} ]});
+mstW.rods=[{x0:0.15,x1:1.98,y:6.0,t:"6'0\""},{x0:2.3,x1:4.13,y:6.0,t:"6'0\""},{x0:8.72,x1:10.55,y:3.9,t:"3'11\""}];
+
+const workstation = {
+  W:6.0, H:7.6, title:"Workstation wall, master bedroom",
+  parts:[
+    {x:0.5,y:2.58,w:5.0,h:4.42,fill:C.glass,stroke:C.ink2,label:"",lw:1.2},
+    {x:0.5,y:2.58,w:5.0,h:2.2,fill:C.frost,stroke:C.ink2},
+    {x:0.5,y:4.78,w:5.0,h:2.22,fill:C.glass,stroke:C.ink2},
+    {x:0.5,y:2.33,w:5.0,h:0.2,fill:C.oak,label:"WORKSTATION  5'0\" x 3'6\" deep",tx:C.ink},
+    {x:0.75,y:2.53,w:2.75,h:1.05,fill:C.dark,label:'34" ULTRAWIDE',tx:"#fff"},
+    {x:3.7,y:2.53,w:0.75,h:0.5,fill:"#b9bdc1",stroke:C.ink,label:""},
+    {x:4.55,y:2.53,w:0.75,h:0.5,fill:"#b9bdc1",stroke:C.ink,label:""},
+    {x:3.7,y:3.15,w:0.75,h:0.5,fill:"#b9bdc1",stroke:C.ink,label:""}
+  ],
+  cleats:[{x0:0.4,x1:5.6,y:2.2},{x0:0.4,x1:5.6,y:2.62},
+          {x0:0.4,x1:3.4,y:3.1},{x0:0.4,x1:3.4,y:4.5},{x0:0.4,x1:3.4,y:5.3},{x0:0.4,x1:3.4,y:6.1}],
+  padR:268, marks:[],
+  notesR:[{y:6.10,from:3.4,t:"Upper rungs STOP here — window beyond",c:C.flag},
+          {y:5.60,from:5.5,t:"Clear glass above 4'9\""},
+          {y:3.60,from:5.5,t:"Frosted below — neighbour is 3'0\" away"},
+          {y:2.90,from:5.3,t:"34\" ultrawide + three laptops"},
+          {y:2.43,from:5.5,t:"Workstation 5'0\" x 3'6\" · top 2'6\""},
+          {y:2.20,from:5.6,t:"2 lower rungs run the full 5'0\"",c:C.blue}],
+  vdims:[[{a:0,b:2.53,t:"desk top 2'6\""},{a:2.58,b:4.78,t:"2'2\" frosted"},{a:4.78,b:7.0,t:"2'3\" clear"}]],
+  hdims:[[{a:0.4,b:3.4,t:"upper rungs 3'0\""},{a:3.4,b:5.6,t:"window only"}],
+         [{a:0.5,b:5.5,t:"desk + window 5'0\""}]]
+};
+
+/* ---- 6. TV WALL ---- */
+const tvWall = {
+  W:8.0, H:8.4, title:"TV wall, drawing / dining",
+  parts:[
+    {x:1.0,y:0,w:6.0,h:1.5,fill:C.white,label:"TV UNIT  6'0\" x 1'4\" deep",tx:C.ink},
+    {x:1.0,y:1.5,w:6.0,h:0.15,fill:C.oak},
+    {x:2.0,y:3.1,w:4.1,h:2.35,fill:C.dark,label:'55" TELEVISION',tx:"#fff"},
+    {x:1.3,y:6.0,w:1.5,h:1.1,fill:C.oak,label:"BOX",tx:C.ink},
+    {x:3.3,y:6.7,w:1.5,h:1.1,fill:C.white,label:"BOX",tx:C.ink2},
+    {x:5.3,y:6.0,w:1.5,h:1.1,fill:C.oak,label:"BOX",tx:C.ink}
+  ],
+  cleats:[{x0:0.9,x1:7.1,y:5.9},{x0:0.9,x1:7.1,y:6.6},{x0:0.9,x1:7.1,y:7.3}],
+  padR:244, marks:[{x:4.0,y:2.75,t:"screen centre 4'4\" — sofa sits 6'8\" away",c:C.ink3}],
+  notesR:[{y:7.30,from:7.1,t:"Boxes hook on the cleat — rearrange any time",c:C.blue},
+          {y:4.28,from:6.1,t:"55\" television, centre at 4'4\""},
+          {y:0.80,from:7.0,t:"TV unit 6'0\" x 1'4\" deep"}],
+  vdims:[[{a:0,b:1.5,t:"1'6\""},{a:3.1,b:5.45,t:'55" TV'},{a:5.9,b:7.3,t:"cleat zone"}]],
+  hdims:[[{a:1.0,b:7.0,t:"unit 6'0\""}],[{a:0.9,b:7.1,t:"cleat run 6'2\""}]]
+};
+
+/* ---- 7. KITCHEN ---- */
+const kitchen = {
+  W:6.1, H:8.0, title:"Kitchen, counter run",
+  parts:[
+    {x:0,y:0,w:6.1,h:0.33,fill:C.carcass},
+    {x:0,y:0.33,w:2.0,h:2.5,fill:C.white,label:"2 DRAWERS",tx:C.ink2},
+    {x:2.0,y:0.33,w:2.1,h:2.5,fill:C.white,label:"HOB UNIT",sub:"cylinder below",tx:C.ink2},
+    {x:4.1,y:0.33,w:2.0,h:2.5,fill:C.white,label:"PULL-OUT",tx:C.ink2},
+    {x:0,y:2.83,w:6.1,h:0.2,fill:C.stone,label:"GRANITE COUNTER  2'10\" high",tx:"#fff"},
+    {x:2.1,y:3.03,w:1.9,h:0.1,fill:C.dark,label:""},
+    {x:1.9,y:5.5,w:2.3,h:2.0,fill:"#c6cace",stroke:C.ink,label:"CHIMNEY",tx:C.ink2},
+    {x:0,y:5.33,w:1.85,h:2.6,fill:C.oak,label:"OVERHEAD",tx:C.ink},
+    {x:4.25,y:5.33,w:1.85,h:2.6,fill:C.oak,label:"OVERHEAD",tx:C.ink}
+  ],
+  marks:[{x:3.05,y:4.6,t:"keep 2'6\" clear between counter and overhead",c:C.ink3}],
+  vdims:[[{a:0,b:2.83,t:"2'10\""},{a:2.83,b:5.33,t:"2'6\""},{a:5.33,b:7.93,t:"2'7\""}]],
+  hdims:[[{a:0,b:2.0},{a:2.0,b:4.1},{a:4.1,b:6.1}],[{a:0,b:6.1,t:"run 6'1\""}]]
+};
+
+/* ---- 8. BASIN ---- */
+const basin = {
+  W:3.4, H:7.0, title:"Wash basin, lobby outside the master bedroom",
+  parts:[
+    {x:0.4,y:0.33,w:2.6,h:2.12,fill:C.oak,label:"VANITY",sub:"2 doors",tx:C.ink},
+    {x:0.4,y:0,w:2.6,h:0.33,fill:C.carcass},
+    {x:0.3,y:2.45,w:2.8,h:0.17,fill:C.stone,label:"COUNTER 2'7\" high",tx:"#fff"},
+    {x:1.2,y:2.62,w:1.3,h:0.5,fill:"#fff",stroke:C.ink,label:"BOWL",tx:C.ink2},
+    {x:0.55,y:3.17,w:2.3,h:2.6,fill:"#e3e8ea",stroke:C.ink,label:"MIRROR",sub:"2'2\" x 2'6\"",tx:C.ink2}
+  ],
+  marks:[{x:1.7,y:6.4,t:"hand-wash point for the dining table",c:C.ink3}],
+  vdims:[[{a:0,b:2.45,t:"2'7\""},{a:3.17,b:5.77,t:"2'6\""}]],
+  hdims:[[{a:0.3,b:3.1,t:"2'9\""}]]
+};
+
+/* ---- build the elevation sheets ---- */
+const SHEETS=[
+ {no:"SHEET 03", h:"Son's bedroom — north and south walls", meta:"ELEVATIONS", items:[
+   [sonW, "Son's wardrobe, north wall.", "Full height, <b>2'0\" deep</b>, five shutters plus a continuous loft. Shutters alternate chalk white and oak. Rods at 6'0\" and 3'9\". Loft shutters lift-up, soft-close stays."],
+   [sonDesk, "Son's study wall, south wall.", "Desk and both shelves hang on one cleat run; nothing touches the floor, so the whole wall sweeps clean. Balcony light arrives from his left, across the desk — not into the screen."]]},
+ {no:"SHEET 04", h:"Daughter's bedroom — west and east walls", meta:"ELEVATIONS", items:[
+   [dauW, "Daughter's wardrobe, west wall.", "Same build as her brother's, but the daily things sit low: rods at <b>3'6\"</b> so she hangs her own uniform, and the three lower shelves are within her reach. The loft takes what she has outgrown."],
+   [dauDesk, "Daughter's study wall, east wall.", "The desk hangs at <b>2'1\"</b> today, which is right for a seven-year-old. Seven rungs at 3\" apart carry it up to 5'0\". Moving it up is a two-minute job with no tools and no new holes."]]},
+ {no:"SHEET 05", h:"Master bedroom — north and south walls", meta:"ELEVATIONS", items:[
+   [mstW, "Master wardrobe, north wall.", "Two full hanging bays, six shelves, four drawers with a lockable top drawer, and a short-hang bay. <b>2'0\" deep</b>, loft over the full run."],
+   [workstation, "Workstation, south wall under the window.", "5'0\" x 3'6\" slab for the 34\" ultrawide and three laptops. <b>The two lower rungs run the full 5'0\" because they sit below the 2'7\" sill; the four upper rungs stop at 3'0\" where the window begins.</b> Lower half of the glass frosted — the neighbouring block is 3'0\" away."]]},
+ {no:"SHEET 06", h:"Drawing / dining — TV wall", meta:"ELEVATION", items:[
+   [tvWall, "TV wall, long side of the hall.", "On the long wall, not the end wall: the east balcony is behind the sofa, so the screen never faces daylight. Sofa sits 6'8\" back, which is right for 55\"."]]},
+ {no:"SHEET 07", h:"Kitchen and utility", meta:"ELEVATION", items:[
+   [kitchen, "Kitchen counter run.", "Granite at 2'10\", overheads starting at 5'4\" with 2'6\" of clear working height between. <b>The partition to the utility is a 4'0\" stub only</b> — the rest of that opening stays open, so no overhead cabinet may be planned past it."]]},
+ {no:"SHEET 08", h:"Lobby wash basin", meta:"ELEVATION", items:[
+   [basin, "Basin vanity, lobby outside the master bedroom.", "Counter at 2'7\", mirror base at 3'2\". The master toilet is attached and opens off the bedroom, so this basin serves the dining side."]]},
+];
+
+const host=document.getElementById("sheets");
+host.innerHTML = SHEETS.map(sh=>`
+  <section class="sheet">
+    <div class="tblock"><span class="no">${sh.no}</span><h2>${sh.h}</h2><span class="meta">${sh.meta} · DIMS IN FT-IN</span></div>
+    ${sh.items.map(([spec,cap,note])=>`
+      <h3>${spec.title}</h3>
+      <div class="elevwrap"><div class="dwg">${elevation(spec)}</div></div>
+      <p class="dwgcap"><b>${cap}</b> ${note}</p>`).join("")}
+    <div class="legend">
+      <span><i style="background:${C.white}"></i>chalk white shutter</span>
+      <span><i style="background:${C.oak}"></i>oak woodgrain</span>
+      <span><i style="background:${C.cleat}"></i>French cleat rung</span>
+      <span><i style="background:${C.glass}"></i>glass</span>
+      <span><i style="background:${C.stone}"></i>granite</span>
+    </div>
+  </section>`).join("");
+
+/* ---------- cleat detail (section) ---------- */
+document.getElementById("cleatDetail").innerHTML = (()=>{
+  const w=560,h=210, x0=70, y0=42;
+  let o=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Section through a French cleat">`;
+  o+=`<rect x="${x0-44}" y="${y0-24}" width="40" height="168" fill="#edeae4" stroke="${C.ink}" stroke-width="1.2"/>`;
+  o+=`<text x="${x0-24}" y="${y0+160}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="${C.ink3}">WALL</text>`;
+  // wall-fixed half (45 deg, point up and out)
+  o+=`<path d="M ${x0} ${y0+30} L ${x0+46} ${y0+30} L ${x0} ${y0+76} Z" fill="${C.cleat}" stroke="${C.ink}" stroke-width="1.3"/>`;
+  // unit-fixed half, dropped on
+  o+=`<path d="M ${x0+6} ${y0+24} L ${x0+52} ${y0+24} L ${x0+52} ${y0+70} Z" fill="#c9a877" stroke="${C.ink}" stroke-width="1.3"/>`;
+  o+=`<rect x="${x0+52}" y="${y0+10}" width="14" height="86" fill="#d8b887" stroke="${C.ink}" stroke-width="1.2"/>`;
+  o+=`<rect x="${x0+52}" y="${y0+10}" width="150" height="14" fill="${C.oak}" stroke="${C.ink}" stroke-width="1.2"/>`;
+  o+=`<text x="${x0+140}" y="${y0+4}" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="600" fill="${C.ink}">desk top</text>`;
+  // anchors
+  for(const dy of [42,64]) o+=`<line x1="${x0-6}" y1="${y0+dy}" x2="${x0+26}" y2="${y0+dy}" stroke="${C.ink}" stroke-width="2"/>`;
+  o+=`<text x="${x0+230}" y="${y0+34}" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="600" fill="${C.ink}">19 mm BWP ply, 4″ wide, ripped at 45°</text>`;
+  o+=`<text x="${x0+230}" y="${y0+54}" font-family="IBM Plex Sans,sans-serif" font-size="11.5" fill="${C.ink2}">Lower half → wall, 8 mm anchors at 16″ c/c</text>`;
+  o+=`<text x="${x0+230}" y="${y0+72}" font-family="IBM Plex Sans,sans-serif" font-size="11.5" fill="${C.ink2}">Upper half → back of the unit, glued + screwed</text>`;
+  o+=`<text x="${x0+230}" y="${y0+90}" font-family="IBM Plex Sans,sans-serif" font-size="11.5" fill="${C.blue}">Lifts off by hand · slides sideways on the run</text>`;
+  o+=`<text x="${x0+84}" y="${y0+120}" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="${C.ink3}">45°</text>`;
+  o+=`</svg>`;
+  return o;
+})();
+
+/* ---------- palette ---------- */
+const PAL=[
+ ["Chalk white","#f4f1ec","Wardrobe shutters, loft, TV unit carcass. Matt laminate, 1 mm."],
+ ["Natural oak","#d8b887","Alternate shutters, all desk tops, shelves, TV unit top. Woodgrain laminate."],
+ ["Inner white","#e8e4dc","All carcass interiors, drawer boxes. Keeps dark rooms readable inside."],
+ ["Cleat rubberwood","#b08d57","The cleat rails, left honest in clear matt PU."],
+ ["Wall off-white","#f2eee7","All walls and ceilings. Matt emulsion, high LRV — this flat needs the bounce."],
+ ["Bedroom floor","#c6a67c","Light oak wood-finish vitrified or laminate."],
+ ["Hall floor","#e6ded0","Ivory vitrified, 2 x 2."],
+ ["Granite grey","#7b8086","Kitchen, utility and basin counters. Honed, not polished."],
+ ["Sage","#8fa39a","Upholstery and bed linen accent."],
+ ["Terracotta","#b4613a","One accent only — a shutter, a box, cushions."],
+];
+document.getElementById("pal").innerHTML = PAL.map(([n,hx,u])=>
+ `<div class="chip"><div class="sw" style="background:${hx}"></div>
+  <div class="tx"><div class="nm">${n}</div><div class="us">${u}</div><div class="hx">${hx.toUpperCase()}</div></div></div>`).join("");
+
+/* ---------- tables ---------- */
+const T=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>
+  "<tr>"+r.map((c,i)=>`<td class="${/^[\d'″′″ xX.+-]+$/.test(String(c))&&i>0?"n":""}">${c}</td>`).join("")+"</tr>").join("");
+
+T("finishWhere",[
+ ["Wardrobe shutters","Chalk white &amp; natural oak, alternating","Five per wardrobe. White at both ends."],
+ ["Loft shutters","Chalk white throughout","Reads as one band across the top."],
+ ["Carcass + interiors","Inner white","Both faces laminated, not just the front."],
+ ["Desk tops","Natural oak, 25 mm, post-formed front edge","Softens the edge under forearms."],
+ ["Cleat rails","Rubberwood, clear matt PU","Left visible on purpose."],
+ ["Counters","Granite grey, honed","Honed hides water marks in a dark kitchen."],
+ ["Handles","Aluminium G-profile, recessed","No knobs in the children's rooms."],
+]);
+T("boards",[
+ ["Wardrobe and vanity carcass","BWP 710 marine ply","19 mm"],
+ ["Shutters","BWR ply, laminate both faces","19 mm"],
+ ["Loft carcass and shutters","BWR ply","19 mm"],
+ ["Drawer boxes and back panels","BWR ply","12 mm"],
+ ["Cleat rails","BWP 710 marine ply","19 mm"],
+ ["Desk tops and floating shelves","BWP 710, laminate both faces","25 mm"],
+ ["Edge banding","PVC, matched to the laminate","2 mm"],
+]);
+T("hw",[
+ ["Hinges","Soft-close, clip-on, 165° on the end bays","62"],
+ ["Drawer channels","Soft-close full-extension telescopic","12 pairs"],
+ ["Loft stays","Gas lift-up, soft-close","15"],
+ ["Hanging rods","25 mm oval, aluminium, with centre support","7"],
+ ["Handles","G-profile aluminium, full shutter height","31"],
+ ["Drawer lock","Master wardrobe top drawer only","1"],
+ ["Wall anchors","8 mm sleeve, for all cleat rails","80"],
+ ["Desk task lights","LED bar 4000 K, 2'4\", switched at the desk","3"],
+ ["Under-shelf light","LED strip 4000 K, over each study desk","3"],
+ ["Levellers","Adjustable, under every carcass","34"],
+ ["Ceiling fans","48\" sweep — 3 bedrooms, 2 in the hall","5"],
+]);
+T("qty",[
+ ["Wardrobe","Son's bedroom","10'7\" x 9'5\"","100 sqft"],
+ ["Wardrobe","Daughter's bedroom","10'6\" x 9'5\"","99 sqft"],
+ ["Wardrobe","Master bedroom","10'8\" x 9'5\"","101 sqft"],
+ ["Floating desk","Son's bedroom","4'0\" x 2'0\"","1 no."],
+ ["Floating desk","Daughter's bedroom","4'0\" x 2'0\"","1 no."],
+ ["Floating workstation","Master bedroom","5'0\" x 3'6\"","1 no."],
+ ["Cleat rail runs","3 bedrooms + TV wall","4\" wide","24 rft"],
+ ["Floating shelves","Study walls","3'6\" avg","3 nos."],
+ ["TV unit","Drawing / dining","6'0\" x 1'4\" x 1'6\"","1 no."],
+ ["Floating boxes","TV wall","1'6\" x 1'3\" x 1'1\"","3 nos."],
+ ["Shoe cabinet","Entrance","1'11\" x 1'6\" x 2'7\"","1 no."],
+ ["Basin vanity","Lobby","2'7\" x 1'5\" x 2'7\"","1 no."],
+ ["Kitchen base units","Kitchen","2'10\" high","10'9\" rft"],
+ ["Kitchen overheads","Kitchen","2'7\" high","6'5\" rft"],
+]);
+document.querySelector("#qty").insertAdjacentHTML("beforeend",
+ `<tr class="tot"><td colspan="3">Wardrobe front elevation, total</td><td class="q">300 sqft</td></tr>`);
+
+T("checks",[
+ ["Floor to slab soffit in all three bedrooms","Every shutter and loft height in this set assumes 9'6\". A 3\" difference changes all 31 shutters."],
+ ["Wall-to-wall width at each wardrobe position, at floor and at 9'0\"","Masonry is rarely plumb. Quote the narrower of the two; scribe fillers at both ends."],
+ ["Which end the 4'0\" kitchen/utility stub sits at","Drawn here at the east, window end. If it is the other end, the overhead cabinet run moves with it."],
+ ["Window sill height in the master bedroom","Drawn at 2'7\". The workstation top sits at 2'6\", just under it. If the sill is lower, the desk drops with it."],
+ ["Exact centre of the north and south windows","Both are drawn centred on their wall. The frosting and the workstation are set out from them."],
+ ["Position of every electrical point behind a wardrobe","A socket behind a carcass is lost. Move it or cut a service panel before the back goes on."],
+ ["Clear door opening width at the flat entrance","All carcasses are site-assembled from flat panels if the loft boxes will not turn the corner."],
+ ["Whether the hall wall can carry the TV","A 55\" TV on a plaster skim will come down. Find the solid line before fixing the bracket."],
+]);
+
+document.getElementById("foot").textContent =
+  "Issued for discussion with the carpenter · all dimensions to be verified on site";
+</script>
+</body>
+</html>

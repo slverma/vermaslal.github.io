@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3BHK West — Interior 3D Model</title>
-<meta name="claude:search" content="An interactive 3D scale model of a 1460 sqft west-facing 3BHK apartment interior. Viewers orbit a dollhouse cutaway, jump to each room, or walk through in first person with WASD. Shows full-width wardrobes, floating French-cleat desks, a workstation, TV unit and dining layout, all drawn at true feet-and-inches dimensions from the builder's floor plan. Like a virtual home tour or an architect's cutaway model.">
+<meta name="claude:search" content="An interactive 3D scale model of a 1460 sqft west-facing 3BHK apartment interior. Viewers orbit a dollhouse cutaway, jump to each room, or walk through in first person with WASD. Shows full-width wardrobes, floating French-cleat desks, a workstation, a TV wall with closed dust-proof box runs, a west-facing puja unit and the dining layout, all drawn at true feet-and-inches dimensions from the builder's floor plan. Like a virtual home tour or an architect's cutaway model.">
 <style>
   :root{
     --ink:#1c1b19; --paper:#f7f5f1; --line:#d8d2c7;
@@ -760,26 +760,43 @@ plant(31.9, 27.6, 0.8);
 
 /* ===================== DRAWING / DINING (11 × 24'8") ================== */
 // ---- dining at the balcony end, next to the kitchen
-slab(gFurn, mats.oakDark, 14.5, 10.0, 18.5, 13.0, 2.25, 2.45, {solid:true});  // 4'2" × 3'1" top
-[[14.9,10.4],[18.1,10.4],[14.9,12.6],[18.1,12.6]].forEach(([a,b])=>
+// Shifted 1'0" WEST of its first position (z 10'–13') to leave 2'1" of floor
+// in front of the puja unit. At z 10' the near chair left only 1'1" — not
+// enough to stand and do arati.
+slab(gFurn, mats.oakDark, 14.5, 11.0, 18.5, 14.0, 2.25, 2.45, {solid:true});  // 4'0" × 3'0" top
+[[14.9,11.4],[18.1,11.4],[14.9,13.6],[18.1,13.6]].forEach(([a,b])=>
   box(gFurn, mats.oakDark, a, 1.12, b, 0.22, 2.25, 0.22));
-chair(13.5, 10.6,  Math.PI/2); chair(13.5, 12.3,  Math.PI/2);   // west side, facing E into the table
-chair(19.5, 10.6, -Math.PI/2); chair(19.5, 12.3, -Math.PI/2);   // east side, facing W into the table
-box(gFurn, mats.green, 16.5, 2.75, 11.45, 0.8,0.6,0.8, {noShadow:true});
-pendant(16.5, 11.45, 3.4);
+chair(13.5, 11.6,  Math.PI/2); chair(13.5, 13.3,  Math.PI/2);   // north side, facing into the table
+chair(19.5, 11.6, -Math.PI/2); chair(19.5, 13.3, -Math.PI/2);   // south side, facing into the table
+box(gFurn, mats.green, 16.5, 2.75, 12.45, 0.8,0.6,0.8, {noShadow:true});
+pendant(16.5, 12.45, 3.4);
 
 // ---- TV wall on the long side (the daughter's bedroom wall)
 slab(gFurn, mats.white, 11.3, 21.0, 12.65, 27.0, 0.0, 1.5, {solid:true});   // low unit
 slab(gFurn, mats.oak,   11.3, 21.0, 12.7,  27.0, 1.5, 1.68, {noShadow:true});
-for(let i=0;i<4;i++) box(gFurn, mats.metal, 12.68, 0.75, 21.75+i*1.5, 0.05,0.06,0.9,{noShadow:true});
+// four closed box drawers. Fronts stand 0.05 proud of the carcass face at
+// 12.65 — coplanar faces z-fight and read as flickering doors.
+for(let i=0;i<4;i++){
+  const a=21.0+i*1.5+0.04, b=21.0+(i+1)*1.5-0.04;
+  slab(gFurn, mats.white, 12.61, a, 12.70, b, 0.10, 1.42);
+}
+for(let i=0;i<4;i++) box(gFurn, mats.metal, 12.74, 0.75, 21.75+i*1.5, 0.05,0.06,0.9,{noShadow:true});
 // 55" TV ≈ 4' wide
 slab(gFurn, mats.dark,   12.48, 21.95, 12.62, 26.05, 3.1, 5.45);
 slab(gFurn, mats.screen, 12.63, 22.0, 12.68, 26.0, 3.2, 5.35, {noShadow:true});
-// cleat rail + floating boxes around the TV
-cleatRail(11.28,21.0, 11.28,27.0, [6.2, 6.9, 7.6]);
-box(gFurn, mats.oak,   11.95, 6.75, 22.3, 1.3,1.1,1.5, {noShadow:true});
-box(gFurn, mats.white, 11.95, 6.75, 24.1, 1.3,1.1,1.6, {noShadow:true});
-box(gFurn, mats.terra, 11.95, 6.75, 25.9, 1.3,1.1,1.5, {noShadow:true});
+// ---- CLOSED box run over the screen, replacing the three open boxes.
+// Open shelves above a television shed dust straight down onto the panel.
+// This run is shuttered, and its solid bottom board is the canopy: underside
+// at 6'4", which is 11" above the top of the screen at 5'5".
+const OBz0=21.0, OBz1=27.0, OBy0=6.333, OBy1=7.667, OBx0=11.25, OBx1=12.5;
+cleatRail(11.28,OBz0, 11.28,OBz1, [6.45, 7.15]);   // hidden behind it; still lifts off
+slab(gFurn, mats.offwhite, OBx0, OBz0, OBx1, OBz1, OBy0, OBy1, {solid:true});   // carcass
+slab(gFurn, mats.oak,      OBx0, OBz0, OBx1+0.06, OBz1, OBy1, OBy1+0.09);       // oak cap
+for(let i=0;i<3;i++){                              // three shutters, 2'0" each
+  const a=OBz0+2.0*i+0.04, b=OBz0+2.0*(i+1)-0.04;
+  slab(gFurn, (i===1)?mats.oak:mats.white, OBx1-0.04, a, OBx1+0.05, b, OBy0+0.05, OBy1-0.05);
+  box(gFurn, mats.metal, OBx1+0.09, OBy0+0.26, (a+b)/2, 0.05,0.06,1.4, {noShadow:true});
+}
 box(gFurn, mats.white, 11.95, 2.55, 20.0, 1.3,1.9,1.8, {noShadow:true});
 
 // ---- sofa opposite, 6'8" viewing distance
@@ -791,11 +808,50 @@ for(let i=0;i<3;i++) slab(gFurn, mats.linen, 19.1, 21.95+i*1.78, 21.0, 23.6+i*1.
 rug(13.2, 21.2, 19.4, 27.4, mats.offwhite);
 box(gFurn, mats.oakDark, 15.4, 0.75, 24.3, 2.6,1.5,3.4);          // coffee table
 box(gFurn, mats.green, 15.4, 1.75, 24.3, 0.7,0.5,0.7, {noShadow:true});
+/* ---- PUJA UNIT — north-east corner of the hall, DEITY FACES WEST ------
+   Against the hall's east wall (face at z = 7'6½") at its north end: the
+   Ishan corner. The unit's front looks WEST (+Z), so you stand west of it
+   and face EAST. 2'2" wide in the 2'3½" gap between the hall's north wall
+   face at x = 11'2½" and the balcony slider jamb at x = 13'6".           */
+const PJx0=11.28, PJx1=13.45, PJz0=7.56, PJz1=8.81, PJcx=(PJx0+PJx1)/2;
+const PJbw=(PJx1-PJx0-0.10)/2;                       // one of two shutter leaves
+slab(gFurn, mats.white,    PJx0+0.1, PJz0, PJx1-0.1, PJz1-0.09, 0, 0.33);     // 4" kick, set back
+slab(gFurn, mats.offwhite, PJx0, PJz0, PJx1, PJz1, 0.33, 6.5, {solid:true});  // carcass to 6'6"
+// every shutter stands 0.05 proud of the front face at PJz1 — never coplanar
+const PFa=PJz1-0.04, PFb=PJz1+0.05;
+slab(gFurn, mats.oak,   PJx0+0.04, PFa, PJx1-0.04, PFb, 0.40, 1.18);   // samagri drawer
+slab(gFurn, mats.white, PJx0+0.04, PFa, PJx1-0.04, PFb, 1.24, 2.34);   // cupboard under the altar
+box(gFurn, mats.metal, PJcx, 0.79, PFb+0.04, 1.1,0.055,0.05, {noShadow:true});
+box(gFurn, mats.metal, PJcx, 1.79, PFb+0.04, 1.1,0.055,0.05, {noShadow:true});
+// honed granite altar platform, top at 2'6"
+slab(gFurn, mats.stone, PJx0-0.04, PJz0, PJx1+0.04, PJz1+0.07, 2.40, 2.50);
+// deity bay 2'6" → 5'2": oak back, chowki, warm strip under the bay top
+slab(gFurn, mats.oak,    PJx0+0.06, PJz0+0.03, PJx1-0.06, PJz0+0.12, 2.50, 5.17, {noShadow:true});
+box(gFurn, mats.oakDark, PJcx, 2.74, PJz0+0.58, 1.35,0.48,0.80);
+box(gFurn, mats.metal,   PJcx, 3.44, PJz0+0.58, 0.55,0.92,0.42, {noShadow:true});
+const pujaLamp = new THREE.PointLight(0xffd7a0, 3.2, 7.5, 2);
+pujaLamp.position.set(PJcx, 4.85, PJz0+0.52); scene.add(pujaLamp);
+// a pair of jali shutters: the bay CLOSES against dust but still shows through
+for(let i=0;i<2;i++){
+  const a=PJx0+0.05+i*PJbw, b=a+PJbw-0.03;
+  slab(gFurn, frostMat, a, PFa, b, PFb, 2.57, 5.10, {noShadow:true});
+  slab(gFurn, mats.oak, a,      PFa, a+0.08, PFb, 2.54, 5.13, {noShadow:true});
+  slab(gFurn, mats.oak, b-0.08, PFa, b,      PFb, 2.54, 5.13, {noShadow:true});
+  slab(gFurn, mats.oak, a, PFa, b, PFb, 2.54, 2.62, {noShadow:true});
+  slab(gFurn, mats.oak, a, PFa, b, PFb, 5.05, 5.13, {noShadow:true});
+}
+// top box 5'2" → 6'6", solid shutters — nothing on this unit is left open
+for(let i=0;i<2;i++){
+  const a=PJx0+0.05+i*PJbw, b=a+PJbw-0.03;
+  slab(gFurn, i===0?mats.white:mats.oak, a, PFa, b, PFb, 5.22, 6.44);
+  box(gFurn, mats.metal, (a+b)/2, 5.42, PFb+0.04, 0.70,0.055,0.05, {noShadow:true});
+}
+
 // entry zone
 slab(gFurn, mats.oak, 11.3, 29.6, 12.8, 31.5, 0, 2.6, {solid:true});   // shoe cabinet
 plant(20.9, 29.9, 1.0);
 plant(16.8, 8.6, 0.9);
-ceilingFan(16.5, 12.6);
+ceilingFan(16.5, 13.6);   // moved with the dining table
 ceilingFan(16.5, 24.2);
 
 /* ===================== KITCHEN (7'2" × 11') =========================== */
@@ -921,14 +977,16 @@ const SPEC = [
    ["Ceiling fan","48″ sweep", D2(4,4), null] ]],
 
  ["Drawing / dining · 11′ × 24′8″", [
-   ["TV unit","low run on the long wall", D3(6,1.4,1.5), [11.9,2.1,24.0]],
-   ["Television","55″, centre 4′4″ above floor", D2(4.1,2.35), [12.6,6.1,24.0]],
-   ["Floating boxes × 3","on cleat at 6′2″, 6′11″, 7′7″", D3(1.5,1.3,1.1), null],
+   ["TV unit","low run on the long wall · 4 closed box drawers", D3(6,1.4,1.5), [11.9,2.1,24.0]],
+   ["Television","55″, centre 4′4″ above floor, top of screen at 5′5″", D2(4.1,2.35), [12.6,6.1,24.0]],
+   ["Overhead box run","3 shuttered boxes, underside at 6′4″ — its solid bottom board keeps dust off the screen", D3(6,1.25,1.333), [12.7,8.2,24.0]],
    ["Sofa","3-seater, sits 6′8″ from the screen", D3(6,2.8,2.75), [20.4,3.3,24.3]],
    ["Coffee table","", D3(3.4,2.6,1.5), null],
-   ["Dining table","seats 4", D3(4,3,2.45), [16.5,3.0,11.5]],
+   ["Dining table","seats 4; moved 1′0″ west to clear the puja", D3(4,3,2.45), [16.5,3.0,12.5]],
    ["Dining chairs × 4","seat at 1′5″", D3(1.5,1.45,2.9), null],
    ["Shoe cabinet","beside the front door", D3(1.9,1.5,2.6), null],
+   ["Puja cabinet","north-east corner — DEITY FACES WEST, you face east", D3(2.17,1.25,6.5), [13.9,7.3,9.4]],
+   ["Altar platform","honed granite, top at 2′6″; deity bay to 5′2″ behind jali shutters", D2(2.17,1.08), null],
    ["Ceiling fans × 2","48″ sweep", D2(4,4), null] ]],
 
  ["Kitchen · 7′2″ × 11′  +  utility · 3′6″ × 11′", [
@@ -1017,6 +1075,7 @@ const VIEWS = {
   bedSW    :{p:[ 11, 21,  7], t:[27.5, 2.5, 26.5]},   // sees the workstation + attached toilet
   lobbyS   :{p:[ 15, 11, 26], t:[23.8, 3.0, 15.0]},   // the new wash basin
   hall     :{p:[ 41, 20, 45], t:[16.5, 2.5, 20]},     // sees the TV wall head-on
+  puja     :{p:[15.5, 6.0, 15], t:[12.4, 3.0,  8.6]},   // stands west of it, looking EAST
   kitch    :{p:[ 14, 17, 26], t:[26.5, 2.5,  8]},
   balcNE   :{p:[ 16, 14,-14], t:[ 5.5, 2,  3]},
 };
@@ -1032,7 +1091,7 @@ function flyTo(key){
 const ROOMBTNS=[['bedNE','Son','11×11'],['bedNW','Daughter','11×11'],
                 ['bedSW','Master','11×13'],['hall','Living','11×24′8″'],
                 ['kitch','Kitchen','7′2″×11'],['balcNE','Balcony','11′2″×5'],
-                ['lobbyS','Basin','lobby']];
+                ['lobbyS','Basin','lobby'],['puja','Puja','2′2″ · NE']];
 const rr=document.getElementById('rooms');
 ROOMBTNS.forEach(([k,n,d])=>{
   const b=document.createElement('button'); b.className='rm';
