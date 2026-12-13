@@ -472,6 +472,36 @@
       line-height: 1.5;
     }
 
+    .project-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+
+    .project-card:hover,
+    .project-card:focus-visible {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(20, 22, 25, .08);
+    }
+
+    .project-card h3 {
+      margin: 0;
+    }
+
+    .project-card .go {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--teal);
+    }
+
+    .project-card:nth-child(2) .go { color: var(--rust); }
+    .project-card:nth-child(3) .go { color: var(--green); }
+
     .timeline {
       position: relative;
       display: grid;
@@ -724,6 +754,7 @@
         <a href="#impact">Impact</a>
         <a href="#experience">Experience</a>
         <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
         <a href="mailto:developer.sham@gmail.com">Contact</a>
       </div>
     </nav>
@@ -838,6 +869,42 @@
               <p>Led a six-developer team delivering booking, tracking, cash management, reporting, and automation
                 modules for transportation companies.</p>
             </article>
+          </div>
+        </section>
+
+        <section class="panel" id="projects">
+          <p class="section-kicker">Side project</p>
+          <h2>A 3BHK flat, designed end to end.</h2>
+          <div class="summary">
+            <p>
+              Interior design for a 1460 sqft west-facing flat, built as three self-contained web pages — a
+              dimensioned 3D model you can walk through, a presentation gallery, and a print-ready drawing set
+              the carpenter works from. No build step and no dependencies; every figure is a real
+              feet-and-inches dimension taken from the builder's plan.
+            </p>
+          </div>
+          <div class="impact-grid">
+            <a class="impact-card project-card" href="flat/index.html">
+              <span class="impact-icon"><i class="fa fa-cube" aria-hidden="true"></i></span>
+              <h3>Interactive 3D model</h3>
+              <p>Orbit a dollhouse cutaway, fly to any room, or walk through it in first person. Built with
+                three.js at one unit per foot.</p>
+              <span class="go">Open the model &rarr;</span>
+            </a>
+            <a class="impact-card project-card" href="flat/design-gallery.html">
+              <span class="impact-icon"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
+              <h3>Design visuals</h3>
+              <p>Floor plans, room renders and joinery details across five sheets. Click any image to open it
+                full screen.</p>
+              <span class="go">View the gallery &rarr;</span>
+            </a>
+            <a class="impact-card project-card" href="flat/carpentry-drawings.html">
+              <span class="impact-icon"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></span>
+              <h3>Carpentry drawings</h3>
+              <p>Scaled SVG elevations, finishes, hardware and quantities. Twelve sheets that print to A4, one
+                sheet per page.</p>
+              <span class="go">Read the drawings &rarr;</span>
+            </a>
           </div>
         </section>
 

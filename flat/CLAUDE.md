@@ -11,21 +11,35 @@ in a browser.
 
 | File | What it is |
 |---|---|
-| `flat-3d.html` | Interactive 3D scale model. Three.js r0.160.0 from unpkg via importmap. Orbit a dollhouse cutaway, fly to each room, or walk through in first person. |
+| `index.html` | Interactive 3D scale model. The folder's landing page. Three.js r0.160.0 from unpkg via importmap. Orbit a dollhouse cutaway, fly to each room, or walk through in first person. |
 | `carpentry-drawings.html` | Print-ready shop drawings for the carpenter. 12 sheets of scaled SVG elevations, finishes, hardware, quantities. Prints to A4, one sheet per page. |
 | `Floor-plan2.JPG` | The builder's floor plan — the source of every room dimension. |
 
 Nothing is published anywhere. The pages are local files.
 
-**The two HTML files are NOT in step right now.** `flat-3d.html` carries the puja unit, the
+**The two HTML files are NOT in step right now.** `index.html` carries the puja unit, the
 closed TV box run and the 1′0″ dining shift. `carpentry-drawings.html` does not — the owner
 asked for the 3D first and to leave the shop drawings for later. It still draws three open
 boxes on the TV wall, has no puja sheet, and its Sheet 12 lists eight site checks instead of
 nine. That is the next job on this project.
 
+## Naming
+
+Rooms are named by compass position only — **NE, NW, SW** for the three bedrooms, plus the
+hall, kitchen, utility, lobby and the two balconies. The owner asked for this explicitly:
+no occupant names anywhere, in any file. Where a dimension depends on who uses a room, say
+what it depends on — a reach height, a desk that re-hangs higher — and never who.
+
+| Room | Size | What is in it |
+|---|---|---|
+| **NE** | 11′ × 11′ | Wardrobe north, floating desk south, single bed |
+| **NW** | 11′ × 11′ | Wardrobe west, floating desk east on the growth ladder, single bed |
+| **SW** | 11′ × 13′ | Wardrobe north, workstation south under the window, queen bed, attached toilet |
+
 ## The brief, in the owner's words
 
-- Son, 12, in class 6. Daughter, 7, in class 2.
+- Two children, about 12 and about 7. The ages stay in this file because two dimensions
+  depend on them: the NW desk starts at 2′1″ and the NW wardrobe rods sit at 3′6″.
 - **Two study tables in two rooms** so the children study without interrupting each other.
 - **A full-width wardrobe in each of the three bedrooms**, so every belonging has its own
   place and nobody wastes time searching for clothes, books or school things.
@@ -59,7 +73,7 @@ neighbour has no privacy.
 avoid glare. That rule is void here — those windows are dim light-wells. That is why the
 workstation is allowed to sit under the south window.
 
-## Coordinate system in `flat-3d.html`
+## Coordinate system in `index.html`
 
 **1 three.js unit = 1 FOOT.** Everything is written in real feet and inches.
 
@@ -71,18 +85,18 @@ workstation is allowed to sit under the south window.
 Room rectangles are `[x1, z1, x2, z2]` in the `R` object:
 
 ```js
-balcNE : [0,     0,    11.17, 5   ]   // 11'2" x 5'    son's balcony
-bedNE  : [0,     5,    11,    16  ]   // 11'   x 11'   son, 12y
+balcNE : [0,     0,    11.17, 5   ]   // 11'2" x 5'    NE balcony
+bedNE  : [0,     5,    11,    16  ]   // 11'   x 11'   BEDROOM NE
 wcN    : [0,     16,   7.33,  21  ]   // 7'4"  x 5'    common toilet
 pasN   : [7.33,  16,   11,    21  ]   // 3'8"  x 5'    lobby
-bedNW  : [0,     21,   11,    32  ]   // 11'   x 11'   daughter, 7y
+bedNW  : [0,     21,   11,    32  ]   // 11'   x 11'   BEDROOM NW
 balcH  : [11,    2.33, 22,    7.33]   // 11'   x 5'    living balcony
 hall   : [11,    7.33, 22,    32  ]   // 11'   x 24'8" drawing / dining
 kitch  : [22,    3,    29.17, 14  ]   // 7'2"  x 11'
 util   : [29.5,  3,    33,    14  ]   // 3'6"  x 11'
 pasS   : [22,    14,   25.67, 19  ]   // 3'8"  x 5'    lobby + wash basin
-wcS    : [25.67, 14,   33,    19  ]   // 7'4"  x 5'    toilet, ATTACHED to master
-bedSW  : [22,    19,   33,    32  ]   // 11'   x 13'   master + workstation
+wcS    : [25.67, 14,   33,    19  ]   // 7'4"  x 5'    toilet, ATTACHED to SW
+bedSW  : [22,    19,   33,    32  ]   // 11'   x 13'   BEDROOM SW + workstation
 ```
 
 Constants: `CH = 9.5` ceiling, `WT = 0.42` internal wall, `EWT = 0.6` external wall,
@@ -94,15 +108,15 @@ These came from the owner after the first versions were wrong. Do not "fix" them
 
 1. The **kitchen/utility partition is a 4′0″ stub only** — the rest of that opening is open.
    It is drawn at the **east (window) end**; which end it really sits at is still unconfirmed.
-2. The **son's door is on his WEST wall**, off the lobby — not the south. So his wardrobe
+2. **NE's door is on its WEST wall**, off the lobby — not the south. So the NE wardrobe
    takes the north wall.
-3. There is a **wash basin in the lobby** outside the master bedroom door.
-4. The **master toilet is ATTACHED**. Its door is on the bedroom's east wall next to the
-   bedroom door; the lobby↔toilet wall at x=25.67 is solid. This forced the whole master
+3. There is a **wash basin in the lobby** outside the bedroom SW door.
+4. The **SW toilet is ATTACHED**. Its door is on the bedroom's east wall next to the
+   bedroom door; the lobby↔toilet wall at x=25.67 is solid. This forced the whole SW
    re-plan: wardrobe to the north wall, workstation to the south wall, bed to the west wall.
 5. All **balcony doors and window doors are sliding, with transparent glass**.
-6. The **NW room's window is centred on its north wall**; the **SW room's window is centred
-   on its south wall**.
+6. **NW's window is centred on its north wall**; **SW's window is centred on its south
+   wall**.
 
 ## The French cleat idea
 
@@ -111,7 +125,7 @@ BWP ply ripped down its length at 45°. The lower half anchors to the wall; the 
 is on the back of the desk or shelf and drops onto it. Load pulls the joint tighter.
 
 It resolves the owner's contradiction — desks that are floating *and* movable — and it
-lets the 7-year-old's desk rise in 3″ steps as she grows, with no tools and no new holes.
+lets the NW desk rise in 3″ steps as the child grows, with no tools and no new holes.
 
 **Anchor into masonry, 8 mm sleeve anchors, minimum four per rung. Never plastic plugs in
 the plaster skim.** Each rung carries a desk plus a person leaning on it.
@@ -130,13 +144,13 @@ inside is about 5″ less. The wardrobe widths below are the real wall-to-wall f
 | Clear ceiling height | **9′6″ — ASSUMED, not measured** |
 | Door height | 7′0″ |
 | Room doors, all five | 2′9″ × 7′0″ |
-| Son's balcony slider | 5′0″ wide |
+| NE balcony slider | 5′0″ wide |
 | Living balcony slider | 6′0″ wide |
 | North & south windows | 5′0″ wide, sill 2′7″, head 7′0″; lower half frosted |
 | Internal wall thickness | 5″ (0.42′) |
 | External wall thickness | 7¼″ (0.6′) |
 
-## Son's bedroom — 11′ × 11′
+## Bedroom NE — 11′ × 11′
 
 | Item | W × D × H | Notes |
 |---|---|---|
@@ -151,9 +165,9 @@ inside is about 5″ less. The wardrobe widths below are the real wall-to-wall f
 Wardrobe bays, left to right: HANGING long rod 6′0″ · HANGING short rod 3′9″ ·
 5 SHELVES · 4 DRAWERS + shelf over · OPEN CUBBIES.
 
-Balcony light arrives from his left, across the desk — not into the screen.
+Balcony light arrives from the side, across the desk — not into the screen.
 
-## Daughter's bedroom — 11′ × 11′
+## Bedroom NW — 11′ × 11′
 
 | Item | W × D × H | Notes |
 |---|---|---|
@@ -165,13 +179,13 @@ Balcony light arrives from his left, across the desk — not into the screen.
 | Ceiling fan | 48″ sweep | |
 
 Wardrobe bays: HANGING **low rod 3′6″** · HANGING low rod 3′6″ + 2 drawers ·
-5 SHELVES, lower 3 at her reach · 4 DRAWERS soft-close · OPEN CUBBIES.
+5 SHELVES, lower 3 within a child's reach · 4 DRAWERS soft-close · OPEN CUBBIES.
 
-Everything daily is low enough for a 7-year-old to reach. The loft takes what she has
-outgrown. The desk moves up the first five rungs as she grows, from 2′1″ today to about
-3′4″ at twelve; the top two rungs carry the shelf, not the desk.
+Everything used daily is low enough for a small child to reach. The loft takes what has
+been outgrown. The desk moves up the first five rungs over the years, from 2′1″ today to
+about 3′4″; the top two rungs carry the shelf, not the desk.
 
-## Master bedroom + workstation — 11′ × 13′
+## Bedroom SW + workstation — 11′ × 13′
 
 | Item | W × D × H | Notes |
 |---|---|---|
@@ -213,18 +227,17 @@ leave 1′6″ on the far side.
 
 **Which wall the TV is on.** The owner asked for the sofa on the left and the TV on the
 right, as the Top plan reads them: left is north, right is south. So the **TV is on the
-south wall, against the master bedroom**, and the **sofa is on the north wall, against the
-daughter's bedroom**. This is the mirror of the first two drafts — do not swap it back.
+south wall, against bedroom SW**, and the **sofa is on the north wall, against bedroom
+NW**. This is the mirror of the first two drafts — do not swap it back.
 
 It is still on a long wall, not the end wall, because the east balcony is at the end: the
 screen never faces daylight. Across the hall the chain reads sofa 2′9″ · clear 6′4″ ·
 TV unit 1′5″, and the screen is 6′8″ from the front of the sofa.
 
-**Worth knowing:** the TV now backs onto the master bedroom instead of the daughter's.
-Late-night sound goes to the parents' wall rather than to a seven-year-old's, which is
-probably the right way round, but both walls are plain masonry with no insulation. The
-site check about whether the hall wall can carry a 55″ bracket now applies to the
-**master bedroom wall**.
+**Worth knowing:** the TV now backs onto bedroom SW instead of bedroom NW. Late-night
+sound goes to the adults' wall rather than a small child's, which is probably the right way
+round, but both walls are plain masonry with no insulation. The site check about whether
+the hall wall can carry a 55″ bracket now applies to the **bedroom SW wall**.
 
 **Boxes below and above, both closed.** The low run holds four box drawers. The overhead run
 replaces the three open floating boxes of the earlier draft: three shuttered compartments,
@@ -277,7 +290,7 @@ No overhead cabinet may be planned past the stub.
 ## Lobby wash basin
 
 Vanity 2′7″ × 1′5″ × 2′7″, counter at 2′7″, mirror base at 3′2″. It serves the dining
-side, because the master toilet is attached and opens off the bedroom.
+side, because the SW toilet is attached and opens off that bedroom.
 
 ## Finishes
 
@@ -318,7 +331,7 @@ Wardrobe build-up, bottom to top: 4″ kick + shutter + 1″ reveal + 1′8″ l
 
 ## Quantities
 
-Wardrobe front elevation **300 sqft total** (son 100, daughter 99, master 101).
+Wardrobe front elevation **300 sqft total** (NE 100, NW 99, SW 101).
 Cleat rail runs 24 rft. Kitchen base units 10′9″ rft, overheads 6′5″ rft.
 3 floating desks, 3 floating shelves, 1 TV unit + 1 overhead box run, 1 puja cabinet,
 1 shoe cabinet, 1 basin vanity.

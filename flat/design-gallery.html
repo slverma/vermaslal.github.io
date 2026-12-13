@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design visuals — 3BHK West</title>
+<meta name="claude:search" content="A presentation gallery of interior design visuals for a 1460 sqft west-facing 3BHK flat: a coloured whole-flat 2D floor plan, dimensioned furniture layouts and 3D cutaway views of two bedrooms, and reference crops of the builder's original plan. Click any image to open it full screen. Like an interior designer's presentation board or a project visual pack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Presentation board. Same ink, blue and ochre as the carpentry set, but the
+   sheets here exist to hold pictures, so they are quieter and the images run
+   edge to edge. Click anything to open it full screen. */
+:root{
+  color-scheme: light;
+  --board:#e4e2dd;
+  --paper:#ffffff;
+  --ink:#15171a;
+  --ink2:#5d646c;
+  --ink3:#8b9199;
+  --rule:#d4d7db;
+  --rule2:#eceef0;
+  --blue:#2b4c7e;
+  --ochre:#a9763a;
+  --flag:#a8392c;
+  --disp:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--board); color:var(--ink);
+  font-family:var(--body); font-size:14px; line-height:1.55;
+  padding:22px 16px 72px;
+  font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+.set{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+.sheet{
+  background:var(--paper); border:1px solid var(--rule);
+  box-shadow:0 1px 3px rgba(20,22,25,.07), 0 10px 28px rgba(20,22,25,.06);
+  padding:26px 28px 24px; position:relative;
+}
+.tblock{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;
+  border-bottom:2px solid var(--ink); padding-bottom:9px; margin-bottom:18px;
+}
+.tblock .no{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;
+  background:var(--ink);color:#fff;padding:2px 7px;border-radius:2px;
+}
+.tblock h2{
+  font-family:var(--disp);font-weight:700;font-size:20px;margin:0;
+  letter-spacing:-.005em;text-wrap:balance;flex:1 1 auto;
+}
+.tblock .meta{font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.03em}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:14.5px;color:var(--ink2);max-width:64ch}
+
+/* ---------- cover ---------- */
+.cover h1{
+  font-family:var(--disp);font-weight:700;font-size:clamp(28px,5.4vw,42px);
+  line-height:1.04;margin:0 0 5px;letter-spacing:-.018em;text-wrap:balance;
+}
+.cover .sub{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.06em;margin:0 0 16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:18px 0 0}
+.facts div{background:var(--paper);padding:10px 12px}
+.facts dt{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--ink3);font-weight:600}
+.facts dd{margin:3px 0 0;font-family:var(--mono);font-size:13px;font-weight:500}
+
+/* ---------- contents / nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-decoration:none;
+  color:var(--blue);border:1px solid var(--rule);padding:6px 10px;border-radius:2px;
+  background:#f7f8fa;transition:background .12s,border-color .12s;
+}
+.jump a:hover{background:#eef2f8;border-color:var(--blue)}
+.jump a.out::after{content:" ↗";color:var(--ink3)}
+
+/* ---------- figures ---------- */
+.row{display:grid;gap:16px}
+.row.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.row.five{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:start}
+
+figure{margin:0}
+.shot{
+  display:block;width:100%;border:1px solid var(--rule);background:#fafaf9;
+  padding:0;cursor:zoom-in;position:relative;overflow:hidden;line-height:0;
+  transition:border-color .12s, box-shadow .12s;
+}
+.shot:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(43,76,126,.14)}
+.shot:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.shot img{width:100%;height:auto;display:block}
+
+/* Paired and gridded shots are letterboxed to a common height so the captions
+   under them line up. The full-resolution image is one click away. */
+.row.two figure, .row.five figure{display:flex;flex-direction:column}
+.row.two .shot{height:clamp(320px,54vh,540px)}
+.row.two.short .shot{height:clamp(230px,34vh,345px)}
+.shot.tall{height:clamp(460px,88vh,840px)}
+.shot.tall img{height:100%;object-fit:contain}
+.spec.full{margin-top:16px}
+.row.five .shot{height:196px}
+.row.two .shot img, .row.five .shot img{height:100%;object-fit:contain}
+.shot.pix img{image-rendering:auto;filter:saturate(.92) contrast(1.04)}
+.shot .tag{
+  position:absolute;top:0;left:0;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.09em;text-transform:uppercase;font-weight:600;
+  background:var(--ink);color:#fff;padding:3px 7px;line-height:1.3;z-index:2;
+}
+.shot .tag.blue{background:var(--blue)}
+.shot .tag.ochre{background:var(--ochre)}
+figcaption{
+  font-size:12.5px;color:var(--ink2);line-height:1.45;
+  padding:8px 1px 0;border-top:0;
+}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .dim{font-family:var(--mono);font-size:11.5px;color:var(--blue)}
+
+/* ---------- spec panel (stands in where no render exists yet) ---------- */
+.spec{display:flex;flex-direction:column;border:1px solid var(--rule);background:#fcfcfb}
+.spec .hd{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+  font-weight:600;background:var(--ink);color:#fff;padding:3px 7px;align-self:flex-start;
+}
+.spec table{border-collapse:collapse;width:100%;font-size:12.5px}
+.spec th,.spec td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--rule2);vertical-align:top}
+.spec th{
+  font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);
+  font-weight:600;border-bottom:1px solid var(--rule);
+}
+.spec td:first-child{font-weight:600;white-space:nowrap}
+.spec td.n{font-family:var(--mono);font-size:11.5px;color:var(--blue)}
+.spec tr:last-child td{border-bottom:0}
+.spec .bays{
+  padding:9px 10px 10px;font-size:11.5px;color:var(--ink2);line-height:1.5;
+  border-top:1px solid var(--rule);
+}
+.spec .bays b{color:var(--ink);font-weight:600;display:block;font-size:9.5px;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:3px}
+
+/* ---------- callout ---------- */
+.note{
+  border-left:3px solid var(--blue); background:#f3f6fb;
+  padding:11px 14px; margin:16px 0 0; font-size:13px; max-width:70ch;
+}
+.note b{color:var(--blue)}
+.note.flag{border-color:var(--flag);background:#fbf5f4}
+.note.flag b{color:var(--flag)}
+
+/* ---------- lightbox ---------- */
+.lb{
+  position:fixed;inset:0;z-index:99;background:rgba(16,18,20,.94);
+  display:none;flex-direction:column;
+}
+.lb[open],.lb.on{display:flex}
+.lb .frame{
+  flex:1 1 auto;display:flex;align-items:center;justify-content:center;
+  padding:52px 56px 8px;min-height:0;
+}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.lb .bar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:10px 16px 18px;color:#e9eaec;font-size:12.5px;text-align:center;
+}
+.lb .bar .cap{max-width:70ch}
+.lb .bar .cap b{color:#fff}
+.lb .bar .n{font-family:var(--mono);font-size:11px;color:#9aa0a6;letter-spacing:.06em;flex:0 0 auto}
+.lb button{
+  position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;
+  font-family:var(--body);font-size:20px;line-height:1;cursor:pointer;
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  transition:background .12s;
+}
+.lb button:hover{background:rgba(255,255,255,.22)}
+.lb .x{top:14px;right:16px;font-size:17px}
+.lb .prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb .next{right:10px;top:50%;transform:translateY(-50%)}
+body.locked{overflow:hidden}
+
+/* ---------- foot ---------- */
+.foot{font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.03em;text-align:center;padding-top:4px}
+
+@media (max-width:640px){
+  body{padding:14px 10px 56px}
+  .sheet{padding:20px 17px 18px}
+  .row.two .shot{height:300px}
+  .row.two.short .shot{height:215px}
+  .shot.tall{height:420px}
+  .row.five .shot{height:150px}
+  .lb .frame{padding:48px 12px 6px}
+  .lb .prev{left:2px}.lb .next{right:2px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;border:0;break-inside:avoid;padding:0 0 18px}
+  .jump,.lb{display:none!important}
+  .shot{cursor:default}
+}
+</style>
+</head>
+<body>
+
+<div class="set">
+
+  <!-- ===== COVER ===== -->
+  <section class="sheet cover">
+    <h1>Design visuals</h1>
+    <p class="sub">3BHK WEST · 1460 SQFT · INTERIOR LAYOUT PACK</p>
+    <p class="lead">The flat drawn out room by room — a coloured plan of the whole floor,
+    then dimensioned furniture layouts and 3D cutaway views of two bedrooms. Every figure
+    on these sheets is a real feet-and-inches dimension taken from the builder's plan.</p>
+
+    <dl class="facts">
+      <div><dt>Configuration</dt><dd>3 BHK</dd></div>
+      <div><dt>Super built-up</dt><dd>1460 sqft</dd></div>
+      <div><dt>Carpet</dt><dd>≈884 sqft</dd></div>
+      <div><dt>Entrance</dt><dd>West</dd></div>
+      <div><dt>Balconies</dt><dd>East ×2 · 111</dd></div>
+      <div><dt>Floor</dt><dd>1st of 4</dd></div>
+    </dl>
+
+    <nav class="jump">
+      <a href="#plan">01 · Whole flat</a>
+      <a href="#ne">02 · Bedroom NE</a>
+      <a href="#nw">03 · Bedroom NW</a>
+      <a href="#master">04 · Master bedroom</a>
+      <a href="#source">05 · Builder's plan</a>
+      <a class="out" href="index.html">Interactive 3D model</a>
+      <a class="out" href="carpentry-drawings.html">Carpentry drawings</a>
+    </nav>
+
+    <div class="note">
+      <b>Click any image to open it full screen.</b> Arrow keys move between images,
+      <span style="font-family:var(--mono)">Esc</span> closes.
+    </div>
+  </section>
+
+  <!-- ===== 01 WHOLE FLAT ===== -->
+  <section class="sheet" id="plan">
+    <div class="tblock">
+      <span class="no">01</span>
+      <h2>The whole flat</h2>
+      <span class="meta">2D FLOOR PLAN · FURNISHED</span>
+    </div>
+    <p class="lead">Three bedrooms, two east balconies, a 24′8″ drawing/dining run down the
+    middle, and the kitchen with its utility on the east. The entrance is bottom-centre,
+    facing west; east is to the top of the sheet, where the daylight comes from.</p>
+
+    <figure>
+      <button class="shot" data-i="0">
+        <span class="tag">01</span>
+        <img src="2d-floor-plan.png" width="1254" height="1254" loading="eager"
+             alt="Coloured 2D floor plan of the full 3BHK flat showing all rooms furnished and dimensioned">
+      </button>
+      <figcaption><b>Furnished floor plan.</b> Drawing/dining <span class="dim">11′0″ × 24′8″</span> ·
+      bedrooms <span class="dim">11′×11′</span>, <span class="dim">11′×11′</span> and
+      <span class="dim">11′×13′</span> · kitchen <span class="dim">7′2″ × 11′0″</span> with a
+      <span class="dim">3′6″</span> utility · two toilets at <span class="dim">7′4″ × 5′0″</span> ·
+      puja niche <span class="dim">4′0″ × 4′0″</span> off the dining area.</figcaption>
+    </figure>
+
+    <div class="note flag">
+      <b>Carpet area, and why the renders disagree.</b> Builder plans dimension rooms
+      wall-centre to wall-centre, so the clear floor inside is about 5″ less each way. An
+      11′ × 11′ bedroom is <span class="dim">121 sqft</span> on the plan but
+      <span class="dim">112 sqft</span> underfoot. Across the flat that gives roughly
+      <span class="dim">884 sqft</span> of carpet, plus <span class="dim">111 sqft</span> of
+      balcony — a loading factor of 1.65 on the 1460 sqft super built-up, which is the usual
+      figure. Some of the renders print 121 sqft as the carpet area; that is the gross number,
+      not the carpet one.
+    </div>
+
+    <div class="note">
+      <b>Why every finish is pale.</b> There is a 3′0″ gap to four-storey blocks on both the
+      north and the south, so those windows are light-wells rather than light sources. The
+      25′ gap on the east is the only real daylight, which is why the balconies and the
+      drawing room carry the scheme.
+    </div>
+  </section>
+
+  <!-- ===== 02 BEDROOM NE ===== -->
+  <section class="sheet" id="ne">
+    <div class="tblock">
+      <span class="no">02</span>
+      <h2>Bedroom NE — 11′ × 11′</h2>
+      <span class="meta">FULL DESIGN SET · BALCONY 11′2″ × 5′0″ · 112 SQFT CARPET</span>
+    </div>
+    <p class="lead">The balcony bedroom, and the only room drawn right through — plan,
+    interior view, two joinery details and the complete presentation sheet. Its door is on
+    the west wall, the balcony fills the east, and the desk sits side-on to that light rather
+    than facing it.</p>
+
+    <figure>
+      <button class="shot" data-i="1">
+        <span class="tag ochre">3D</span>
+        <img src="ne-room/full-view.png" width="934" height="364" loading="lazy"
+             alt="Wide interior view of the north-east bedroom looking east, with the study desk at left, balcony sliding doors centre and wardrobe at right">
+      </button>
+      <figcaption><b>Looking east, across the room.</b> Study desk and bookshelf on the left,
+      the full-height balcony sliders in the middle, wardrobe and book storage on the right.
+      Oak, chalk white and a sage accent, with the bed foot in the foreground.</figcaption>
+    </figure>
+
+    <div class="row two">
+      <figure>
+        <button class="shot" data-i="2">
+          <span class="tag blue">2D</span>
+          <img src="ne-room/floor-plan.png" width="471" height="456" loading="lazy"
+               alt="2D architectural floor plan of the north-east bedroom at 1:50 with balcony, desk, wardrobe and bed">
+        </button>
+        <figcaption><b>Floor plan, 1:50.</b> Bedroom <span class="dim">11′0″ × 11′0″</span>
+        with the balcony <span class="dim">11′2″ × 5′0″</span> beyond transparent sliding
+        doors. Study desk <span class="dim">4′0″ × 2′0″</span> · wardrobe
+        <span class="dim">6′0″ × 2′0″</span> with integrated bookshelf · bed headboard to the
+        west, foot pointing east. Entrance bottom right, off the lobby.</figcaption>
+      </figure>
+
+      <div class="spec">
+        <span class="hd">NE · Schedule</span>
+        <table>
+          <tr><th>Item</th><th>Size</th><th>Position</th></tr>
+          <tr><td>Wardrobe</td><td class="n">10′7″ × 2′0″ × 9′5″</td><td>5 shutters + continuous loft</td></tr>
+          <tr><td>Study desk</td><td class="n">4′0″ × 2′0″ × 2′6″</td><td>Floating on the cleat</td></tr>
+          <tr><td>Cleat rail</td><td class="n">5′0″ run · 6 rungs</td><td>2′0″ · 2′5″ · 2′11″ · 3′4″ · 4′7″ · 5′2″</td></tr>
+          <tr><td>Book shelves ×2</td><td class="n">3′6″ × 0′11″</td><td>On the cleat at 5′2″ and 6′4″</td></tr>
+          <tr><td>Single bed</td><td class="n">3′6″ × 6′3″</td><td>Mattress size</td></tr>
+          <tr><td>Bedside table</td><td class="n">1′6″ × 1′6″ × 2′1″</td><td>—</td></tr>
+          <tr><td>Balcony slider</td><td class="n">5′0″ wide</td><td>Sliding, clear glass</td></tr>
+          <tr><td>Ceiling fan</td><td class="n">48″ sweep</td><td>Hung at 8′4″</td></tr>
+        </table>
+        <div class="bays">
+          <b>Wardrobe bays, left to right</b>
+          Hanging on a long rod at 6′0″ · a short rod at 3′9″ · five shelves ·
+          four drawers with a shelf over · open cubbies.
+        </div>
+      </div>
+    </div>
+
+    <div class="row two short">
+      <figure>
+        <button class="shot" data-i="3">
+          <span class="tag ochre">DETAIL</span>
+          <img src="ne-room/study-table.png" width="463" height="307" loading="lazy"
+               alt="Detail view of the study area with desk, drawer unit, pinboard and a tall integrated bookshelf beside the window">
+        </button>
+        <figcaption><b>Study area and integrated bookshelf.</b> Oak desk with a drawer unit
+        under, a pinboard above it, and a full-height lit bookshelf carried round to the
+        window reveal. Daylight reaches the desk from the side.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-i="4">
+          <span class="tag ochre">DETAIL</span>
+          <img src="ne-room/wardrobe.png" width="463" height="307" loading="lazy"
+               alt="Detail view of the wardrobe elevation with slatted and plain sliding shutters, lit open shelving, drawers and a continuous loft above">
+        </button>
+        <figcaption><b>Wardrobe and book storage.</b> Sliding shutters — one slatted oak, one
+        plain — with a lit open bay between, drawers below and a continuous loft band across
+        the top. Nothing opens into the walking space.</figcaption>
+      </figure>
+    </div>
+
+    <figure>
+      <button class="shot tall" data-i="5">
+        <span class="tag">SHEET</span>
+        <img src="ne-room/ne-room-full-design.png" width="1752" height="2336" loading="lazy"
+             alt="Complete architectural interior design presentation sheet for the north-east bedroom, combining the floor plan, main perspective, study area and wardrobe details">
+      </button>
+      <figcaption><b>The complete presentation sheet.</b> All four panels on one page — floor
+      plan, the main perspective from the entrance, the study area and the wardrobe. Click it
+      for full resolution; this is the one to print or send on.</figcaption>
+    </figure>
+
+    <div class="note flag">
+      <b>Three figures on these images disagree with the drawings.</b> They show a
+      <span class="dim">6′0″</span> wardrobe where the carpentry set has a full-width
+      <span class="dim">10′7″</span> run, a double bed where the spec has a single at
+      <span class="dim">3′6″ × 6′3″</span>, and the desk and wardrobe on opposite walls to the
+      drawings. The schedule above is the binding version.
+    </div>
+  </section>
+
+  <!-- ===== 03 BEDROOM NW ===== -->
+  <section class="sheet" id="nw">
+    <div class="tblock">
+      <span class="no">03</span>
+      <h2>Bedroom NW — 11′ × 11′</h2>
+      <span class="meta">PLAN + 3D CUTAWAY · 112 SQFT CARPET</span>
+    </div>
+    <p class="lead">A full-width wardrobe down one wall, a study table on the wall opposite,
+    and the bed centred between them. The window is centred on the north wall, with its lower
+    half frosted — the block beyond it is three feet away.</p>
+
+    <div class="row two">
+      <figure>
+        <button class="shot" data-i="6">
+          <span class="tag blue">2D</span>
+          <img src="NW-floor-plan.png" width="1254" height="1254" loading="lazy"
+               alt="Dimensioned 2D furniture layout of the north-west bedroom, 11 by 11 feet">
+        </button>
+        <figcaption><b>Furniture layout.</b> Wardrobe <span class="dim">11′0″ × 2′0″</span> ·
+        bed <span class="dim">5′0″ × 6′6″</span> · study table <span class="dim">3′6″ × 2′0″</span> ·
+        <span class="dim">5′0″</span> sliding window, centred. Walking clearance of
+        <span class="dim">2′0″</span> at the wardrobe and <span class="dim">3′6″</span> at the foot
+        of the bed.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-i="7">
+          <span class="tag ochre">3D</span>
+          <img src="NW-3D-design.png" width="1254" height="1254" loading="lazy"
+               alt="3D cutaway view of the north-west bedroom showing wardrobe, bed and study table in oak and chalk white">
+        </button>
+        <figcaption><b>The same room in 3D.</b> Oak and chalk-white shutters, a panelled
+        headboard with warm lamps either side, and a desk that sits on a French cleat so it can
+        be lifted off and re-hung at a different height. Wardrobe internals are shown bottom
+        right.</figcaption>
+      </figure>
+    </div>
+
+    <div class="note">
+      <b>The desk climbs, the shelf does not.</b> The cleat behind the desk carries seven
+      rungs. The first five take the desk, from <span class="dim">2′1″</span> today up to about
+      <span class="dim">3′4″</span>; the top two are for the book shelf and stay where they
+      are. Lifting the desk a step takes no tools and makes no new holes in the wall.
+    </div>
+  </section>
+
+  <!-- ===== 04 MASTER ===== -->
+  <section class="sheet" id="master">
+    <div class="tblock">
+      <span class="no">04</span>
+      <h2>Master bedroom — 11′ × 13′</h2>
+      <span class="meta">PLAN + 3D CUTAWAY · ATTACHED TOILET · 133 SQFT CARPET</span>
+    </div>
+    <p class="lead">The largest bedroom, with its own <span class="dim">7′4″ × 5′0″</span>
+    toilet entered from inside the room. Wardrobe and dressing table take one long wall, the
+    bed sits against the far wall, and sliding glass doors run down the other side.</p>
+
+    <div class="row two">
+      <figure>
+        <button class="shot" data-i="8">
+          <span class="tag blue">2D</span>
+          <img src="SE-room-floor.png" width="1752" height="2336" loading="lazy"
+               alt="Black and white architectural furniture floor plan of the master bedroom with attached toilet">
+        </button>
+        <figcaption><b>Architectural layout.</b> Queen bed <span class="dim">5′0″ × 6′6″</span>
+        with <span class="dim">2′6″</span> clear on both sides · wardrobe
+        <span class="dim">2′0″</span> deep × <span class="dim">7′6″</span> long · dressing table
+        and mirror · nightstands <span class="dim">1′6″ × 1′6″</span> · a
+        <span class="dim">4′0″</span> clear run from the door to the bed.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-i="9">
+          <span class="tag ochre">3D</span>
+          <img src="SE-3D-design.png" width="1199" height="1312" loading="lazy"
+               alt="3D cutaway visualisation of the master bedroom with attached toilet, queen bed and sliding glass doors">
+        </button>
+        <figcaption><b>The same room in 3D.</b> Stone floor, a sage and oatmeal bed, warm strip
+        light over the dressing table, and a glass-screened shower in the attached toilet. The
+        sliding doors are clear glass — the clearances marked on the plan are what keeps the
+        route to them open.</figcaption>
+      </figure>
+    </div>
+
+    <div class="note flag">
+      <b>These are design visualisations, not the cutting list.</b> They are here to show the
+      scheme and the feel of each room. The binding figures — shutter sizes, cleat heights,
+      hardware counts — live in the <a href="carpentry-drawings.html" style="color:var(--flag)">carpentry
+      drawings</a>, and the carpenter works from those.
+    </div>
+  </section>
+
+  <!-- ===== 05 SOURCE ===== -->
+  <section class="sheet" id="source">
+    <div class="tblock">
+      <span class="no">05</span>
+      <h2>The builder's plan</h2>
+      <span class="meta">SOURCE CROPS · REFERENCE ONLY</span>
+    </div>
+    <p class="lead">Where every dimension above came from — photographed crops of the builder's
+    own floor plan, low resolution on purpose. The drawing/dining room and the kitchen have no
+    design sheet of their own yet, so these two are the only drawings of them in this pack.</p>
+
+    <div class="row five">
+      <figure>
+        <button class="shot pix" data-i="10">
+          <img src="NE-room.JPG" width="893" height="1191" loading="lazy"
+               alt="Crop of the builder's floor plan showing the north-east bedroom and its balcony">
+        </button>
+        <figcaption><b>NE bedroom + balcony</b><br><span class="dim">11′×11′ · 11′2″×5′</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot pix" data-i="11">
+          <img src="SW-room.png" width="428" height="656" loading="lazy"
+               alt="Crop of the builder's floor plan showing the master bedroom and its attached toilet">
+        </button>
+        <figcaption><b>Master + toilet</b><br><span class="dim">11′×13′ · 7′4″×5′</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot pix" data-i="12">
+          <img src="drawing-dining-balcony.png" width="419" height="1067" loading="lazy"
+               alt="Crop of the builder's floor plan showing the drawing and dining room with its balcony">
+        </button>
+        <figcaption><b>Drawing/dining + balcony</b><br><span class="dim">11′×24′8″ · 11′×5′</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot pix" data-i="13">
+          <img src="kitchen-utility.png" width="419" height="416" loading="lazy"
+               alt="Crop of the builder's floor plan showing the kitchen and the utility area">
+        </button>
+        <figcaption><b>Kitchen + utility</b><br><span class="dim">7′2″×11′ · 3′6″×11′</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <p class="foot">3BHK WEST · 1460 SQFT · DESIGN VISUALS · SHEETS 01–05</p>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full screen image">
+  <div class="frame"><img id="lbimg" alt=""></div>
+  <div class="bar"><span class="n" id="lbn"></span><span class="cap" id="lbcap"></span></div>
+  <button class="x" id="lbx" aria-label="Close">✕</button>
+  <button class="prev" id="lbp" aria-label="Previous image">‹</button>
+  <button class="next" id="lbnx" aria-label="Next image">›</button>
+</div>
+
+<script>
+(function(){
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var lb  = document.getElementById('lb'),
+      img = document.getElementById('lbimg'),
+      cap = document.getElementById('lbcap'),
+      num = document.getElementById('lbn');
+  var at = 0, last = null;
+
+  function captionFor(btn){
+    var fc = btn.parentNode.querySelector('figcaption');
+    return fc ? fc.innerHTML : '';
+  }
+  function show(i){
+    at = (i + shots.length) % shots.length;
+    var src = shots[at].querySelector('img');
+    img.src = src.getAttribute('src');
+    img.alt = src.getAttribute('alt') || '';
+    cap.innerHTML = captionFor(shots[at]);
+    num.textContent = (at + 1) + ' / ' + shots.length;
+  }
+  function open(i){
+    last = document.activeElement;
+    show(i);
+    lb.classList.add('on');
+    document.body.classList.add('locked');
+    document.getElementById('lbx').focus();
+  }
+  function close(){
+    lb.classList.remove('on');
+    document.body.classList.remove('locked');
+    img.src = '';
+    if (last && last.focus) last.focus();
+  }
+
+  shots.forEach(function(b, i){
+    b.addEventListener('click', function(){ open(i); });
+  });
+  document.getElementById('lbx').addEventListener('click', close);
+  document.getElementById('lbp').addEventListener('click', function(e){ e.stopPropagation(); show(at - 1); });
+  document.getElementById('lbnx').addEventListener('click', function(e){ e.stopPropagation(); show(at + 1); });
+  lb.addEventListener('click', function(e){
+    if (e.target === lb || e.target.className === 'frame') close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(at + 1);
+    else if (e.key === 'ArrowLeft') show(at - 1);
+  });
+
+  // swipe on touch
+  var x0 = null;
+  lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 48) show(at + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>

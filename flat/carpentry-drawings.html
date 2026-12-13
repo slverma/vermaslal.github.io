@@ -84,6 +84,16 @@ small{font-size:11.5px;color:var(--ink2);line-height:1.5}
 .note.blue{border-color:var(--blue);background:#f3f6fb}
 .note.blue b{color:var(--blue)}
 
+/* ---------- cross-links ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-decoration:none;
+  color:var(--blue);border:1px solid var(--rule);padding:6px 10px;border-radius:2px;
+  background:#f7f8fa;
+}
+.jump a:hover{background:#eef2f8;border-color:var(--blue)}
+.jump a::after{content:" \2197";color:var(--ink3)}
+
 /* ---------- palette ---------- */
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
 .chip{border:1px solid var(--rule);display:flex;flex-direction:column}
@@ -123,6 +133,7 @@ li{margin-bottom:5px}
 footer{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--ink3);padding:4px 0 0}
 
 @media print{
+  .jump{display:none}
   body{background:#fff;padding:0;font-size:11pt}
   .set{max-width:none;gap:0}
   .sheet{box-shadow:none;border:none;padding:14mm 12mm;page-break-after:always;break-after:page}
@@ -140,8 +151,10 @@ footer{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--in
   <h1>Carpentry &amp; finishes</h1>
   <p class="sub">3 BHK WEST · 1460 SQFT · 1ST OF 4 FLOORS</p>
   <p class="lead">Front elevations, materials and quantities for the joinery. Go through
-     this with the carpenter before anything is cut. The companion 3D model shows the
-     same design in the room; this set is the buildable version of it.</p>
+     this with the carpenter before anything is cut. The companion
+     <a href="index.html" style="color:var(--blue)">3D model</a> shows the same design in the
+     room and the <a href="design-gallery.html" style="color:var(--blue)">design visuals</a>
+     show the finished scheme; this set is the buildable version of it.</p>
 
   <div class="facts">
     <div><dt>Entrance faces</dt><dd>West</dd></div>
@@ -151,6 +164,11 @@ footer{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--in
     <div><dt>Carpet area</dt><dd>≈1056 sqft</dd></div>
     <div><dt>Cooling</dt><dd>Fans only</dd></div>
   </div>
+
+  <nav class="jump">
+    <a href="index.html">Interactive 3D model</a>
+    <a href="design-gallery.html">Design visuals</a>
+  </nav>
 
   <div class="note"><b>* Ceiling height is assumed.</b> Every wardrobe and loft in this set is
     sized from it. Measure floor to slab soffit in all three bedrooms before cutting, and tell
@@ -399,18 +417,18 @@ function wardrobeSpec(o){
    ===================================================================== */
 const SH=[];
 
-/* ---- 3. SON ---- */
-const sonW = wardrobeSpec({ W:10+7/12, H:9+5/12, n:5, title:"Son's wardrobe",
+/* ---- 3. BEDROOM NE ---- */
+const wNE = wardrobeSpec({ W:10+7/12, H:9+5/12, n:5, title:"NE wardrobe",
   loftLabel:"LOFT — seasonal, luggage",
   inner:[ {t:"HANGING",s:"long, rod 6'0\""},
           {t:"HANGING",s:"short, rod 3'9\""},
           {t:"5 SHELVES",s:"books, school"},
           {t:"4 DRAWERS",s:"+ shelf over"},
           {t:"OPEN CUBBIES",s:"sports, bags"} ]});
-sonW.rods=[{x0:0.15,x1:1.95,y:6.0,t:"6'0\""},{x0:2.27,x1:4.07,y:3.75,t:"3'9\""}];
+wNE.rods=[{x0:0.15,x1:1.95,y:6.0,t:"6'0\""},{x0:2.27,x1:4.07,y:3.75,t:"3'9\""}];
 
-const sonDesk = {
-  W:5.5, H:7.0, title:"Son's study wall",
+const deskNE = {
+  W:5.5, H:7.0, title:"NE study wall",
   parts:[
     {x:0.75,y:2.33,w:4.0,h:0.17,fill:C.oak,label:"DESK  4'0\" x 2'0\" deep",tx:C.ink},
     {x:0.9, y:1.71,w:3.6,h:0.62,fill:"#fff",stroke:C.ink3,dash:"4 3",label:"clear knee space",tx:C.ink3},
@@ -430,22 +448,22 @@ const sonDesk = {
   hdims:[[{a:0.25,b:5.25,t:"cleat run 5'0\""}],[{a:0.75,b:4.75,t:"desk 4'0\""}]]
 };
 
-/* ---- 4. DAUGHTER ---- */
-const dauW = wardrobeSpec({ W:10+6/12, H:9+5/12, n:5, title:"Daughter's wardrobe",
+/* ---- 4. BEDROOM NW ---- */
+const wNW = wardrobeSpec({ W:10+6/12, H:9+5/12, n:5, title:"NW wardrobe",
   loftLabel:"LOFT — seasonal, outgrown",
   inner:[ {t:"HANGING",s:"low rod 3'6\""},
           {t:"HANGING",s:"low rod 3'6\" + 2 drw"},
-          {t:"5 SHELVES",s:"lower 3 at her reach"},
+          {t:"5 SHELVES",s:"lower 3 within reach"},
           {t:"4 DRAWERS",s:"soft-close"},
           {t:"OPEN CUBBIES",s:"toys, school bag"} ]});
-dauW.rods=[{x0:0.15,x1:1.93,y:3.5,t:"3'6\""},{x0:2.25,x1:4.03,y:3.5,t:"3'6\""}];
-dauW.marks.push({x:5.25,y:4.75,t:"everything she uses daily sits below 4'0\"",c:C.flag,b:1});
+wNW.rods=[{x0:0.15,x1:1.93,y:3.5,t:"3'6\""},{x0:2.25,x1:4.03,y:3.5,t:"3'6\""}];
+wNW.marks.push({x:5.25,y:4.75,t:"everything used daily sits below 4'0\"",c:C.flag,b:1});
 
-const dauDesk = {
-  W:5.5, H:7.0, title:"Daughter's study wall",
+const deskNW = {
+  W:5.5, H:7.0, title:"NW study wall",
   parts:[
     {x:0.75,y:1.91,w:4.0,h:0.17,fill:C.oak,label:"DESK TODAY  top 2'1\"",tx:C.ink},
-    {x:0.75,y:3.08,w:4.0,h:0.17,fill:"#fff",stroke:C.flag,dash:"5 3",label:"same desk at 3'4\" — age 12",tx:C.flag},
+    {x:0.75,y:3.08,w:4.0,h:0.17,fill:"#fff",stroke:C.flag,dash:"5 3",label:"same desk re-hung at 3'4\"",tx:C.flag},
     {x:1.0, y:4.4, w:3.6,h:0.17,fill:C.oak,label:"SHELF 3'7\"",tx:C.ink},
     {x:1.4, y:4.22,w:2.3,h:0.14,fill:C.dark}
   ],
@@ -455,25 +473,25 @@ const dauDesk = {
   padR:252, marks:[],
   notesR:[{y:5.00,from:5.25,t:"Top rung 5'0\" — 7 rungs, 3\" apart",c:C.blue},
           {y:4.48,from:4.6,t:"Shelf 3'7\" · LED task bar under"},
-          {y:3.33,from:4.75,t:"Same desk at 3'4\" — about age 12",c:C.flag},
+          {y:3.33,from:4.75,t:"Same desk re-hung at 3'4\"",c:C.flag},
           {y:2.08,from:4.75,t:"Desk today · top 2'1\""},
           {y:1.58,from:5.25,t:"Lowest rung 1'7\"",c:C.blue}],
   vdims:[[{a:0,b:2.08,t:"desk top 2'1\""},{a:2.08,b:3.25,t:"grows to 3'4\""},{a:3.25,b:5.0,t:"1'9\""}]],
   hdims:[[{a:0.25,b:5.25,t:"cleat run 5'0\""}],[{a:0.75,b:4.75,t:"desk 4'0\""}]]
 };
 
-/* ---- 5. MASTER ---- */
-const mstW = wardrobeSpec({ W:10+8/12, H:9+5/12, n:5, title:"Master wardrobe",
+/* ---- 5. BEDROOM SW ---- */
+const wSW = wardrobeSpec({ W:10+8/12, H:9+5/12, n:5, title:"SW wardrobe",
   loftLabel:"LOFT — suitcases, bedding",
   inner:[ {t:"HANGING",s:"full, rod 6'0\""},
           {t:"HANGING",s:"full, rod 6'0\""},
           {t:"6 SHELVES",s:"folded"},
           {t:"4 DRAWERS",s:"+ lockable top"},
           {t:"SHORT HANG",s:"+ 2 shelves over"} ]});
-mstW.rods=[{x0:0.15,x1:1.98,y:6.0,t:"6'0\""},{x0:2.3,x1:4.13,y:6.0,t:"6'0\""},{x0:8.72,x1:10.55,y:3.9,t:"3'11\""}];
+wSW.rods=[{x0:0.15,x1:1.98,y:6.0,t:"6'0\""},{x0:2.3,x1:4.13,y:6.0,t:"6'0\""},{x0:8.72,x1:10.55,y:3.9,t:"3'11\""}];
 
 const workstation = {
-  W:6.0, H:7.6, title:"Workstation wall, master bedroom",
+  W:6.0, H:7.6, title:"Workstation wall, bedroom SW",
   parts:[
     {x:0.5,y:2.58,w:5.0,h:4.42,fill:C.glass,stroke:C.ink2,label:"",lw:1.2},
     {x:0.5,y:2.58,w:5.0,h:2.2,fill:C.frost,stroke:C.ink2},
@@ -539,7 +557,7 @@ const kitchen = {
 
 /* ---- 8. BASIN ---- */
 const basin = {
-  W:3.4, H:7.0, title:"Wash basin, lobby outside the master bedroom",
+  W:3.4, H:7.0, title:"Wash basin, lobby outside bedroom SW",
   parts:[
     {x:0.4,y:0.33,w:2.6,h:2.12,fill:C.oak,label:"VANITY",sub:"2 doors",tx:C.ink},
     {x:0.4,y:0,w:2.6,h:0.33,fill:C.carcass},
@@ -554,21 +572,21 @@ const basin = {
 
 /* ---- build the elevation sheets ---- */
 const SHEETS=[
- {no:"SHEET 03", h:"Son's bedroom — north and south walls", meta:"ELEVATIONS", items:[
-   [sonW, "Son's wardrobe, north wall.", "Full height, <b>2'0\" deep</b>, five shutters plus a continuous loft. Shutters alternate chalk white and oak. Rods at 6'0\" and 3'9\". Loft shutters lift-up, soft-close stays."],
-   [sonDesk, "Son's study wall, south wall.", "Desk and both shelves hang on one cleat run; nothing touches the floor, so the whole wall sweeps clean. Balcony light arrives from his left, across the desk — not into the screen."]]},
- {no:"SHEET 04", h:"Daughter's bedroom — west and east walls", meta:"ELEVATIONS", items:[
-   [dauW, "Daughter's wardrobe, west wall.", "Same build as her brother's, but the daily things sit low: rods at <b>3'6\"</b> so she hangs her own uniform, and the three lower shelves are within her reach. The loft takes what she has outgrown."],
-   [dauDesk, "Daughter's study wall, east wall.", "The desk hangs at <b>2'1\"</b> today, which is right for a seven-year-old. Seven rungs at 3\" apart carry it up to 5'0\". Moving it up is a two-minute job with no tools and no new holes."]]},
- {no:"SHEET 05", h:"Master bedroom — north and south walls", meta:"ELEVATIONS", items:[
-   [mstW, "Master wardrobe, north wall.", "Two full hanging bays, six shelves, four drawers with a lockable top drawer, and a short-hang bay. <b>2'0\" deep</b>, loft over the full run."],
-   [workstation, "Workstation, south wall under the window.", "5'0\" x 3'6\" slab for the 34\" ultrawide and three laptops. <b>The two lower rungs run the full 5'0\" because they sit below the 2'7\" sill; the four upper rungs stop at 3'0\" where the window begins.</b> Lower half of the glass frosted — the neighbouring block is 3'0\" away."]]},
+ {no:"SHEET 03", h:"Bedroom NE — north and south walls", meta:"ELEVATIONS", items:[
+   [wNE, "NE wardrobe, north wall.", "Full height, <b>2'0\" deep</b>, five shutters plus a continuous loft. Shutters alternate chalk white and oak. Rods at 6'0\" and 3'9\". Loft shutters lift-up, soft-close stays."],
+   [deskNE, "NE study wall, south wall.", "Desk and both shelves hang on one cleat run; nothing touches the floor, so the whole wall sweeps clean. Balcony light arrives from the side, across the desk — not into the screen."]]},
+ {no:"SHEET 04", h:"Bedroom NW — west and east walls", meta:"ELEVATIONS", items:[
+   [wNW, "NW wardrobe, west wall.", "Same build as NE, but the daily things sit low: rods at <b>3'6\"</b> so a small child can hang a uniform without help, and the three lower shelves are within reach. The loft takes what has been outgrown."],
+   [deskNW, "NW study wall, east wall.", "The desk hangs at <b>2'1\"</b> today, which suits a child of about seven. Seven rungs at 3\" apart carry it up to 5'0\". Moving it up is a two-minute job with no tools and no new holes."]]},
+ {no:"SHEET 05", h:"Bedroom SW — north and south walls", meta:"ELEVATIONS", items:[
+   [wSW, "SW wardrobe, north wall.", "Two full hanging bays, six shelves, four drawers with a lockable top drawer, and a short-hang bay. <b>2'0\" deep</b>, loft over the full run."],
+   [workstation, "Workstation, south wall of bedroom SW, under the window.", "5'0\" x 3'6\" slab for the 34\" ultrawide and three laptops. <b>The two lower rungs run the full 5'0\" because they sit below the 2'7\" sill; the four upper rungs stop at 3'0\" where the window begins.</b> Lower half of the glass frosted — the neighbouring block is 3'0\" away."]]},
  {no:"SHEET 06", h:"Drawing / dining — TV wall", meta:"ELEVATION", items:[
    [tvWall, "TV wall, long side of the hall.", "On the long wall, not the end wall: the east balcony is behind the sofa, so the screen never faces daylight. Sofa sits 6'8\" back, which is right for 55\"."]]},
  {no:"SHEET 07", h:"Kitchen and utility", meta:"ELEVATION", items:[
    [kitchen, "Kitchen counter run.", "Granite at 2'10\", overheads starting at 5'4\" with 2'6\" of clear working height between. <b>The partition to the utility is a 4'0\" stub only</b> — the rest of that opening stays open, so no overhead cabinet may be planned past it."]]},
  {no:"SHEET 08", h:"Lobby wash basin", meta:"ELEVATION", items:[
-   [basin, "Basin vanity, lobby outside the master bedroom.", "Counter at 2'7\", mirror base at 3'2\". The master toilet is attached and opens off the bedroom, so this basin serves the dining side."]]},
+   [basin, "Basin vanity, lobby outside bedroom SW.", "Counter at 2'7\", mirror base at 3'2\". The SW toilet is attached and opens off that bedroom, so this basin serves the dining side."]]},
 ];
 
 const host=document.getElementById("sheets");
@@ -640,7 +658,7 @@ T("finishWhere",[
  ["Desk tops","Natural oak, 25 mm, post-formed front edge","Softens the edge under forearms."],
  ["Cleat rails","Rubberwood, clear matt PU","Left visible on purpose."],
  ["Counters","Granite grey, honed","Honed hides water marks in a dark kitchen."],
- ["Handles","Aluminium G-profile, recessed","No knobs in the children's rooms."],
+ ["Handles","Aluminium G-profile, recessed","No knobs in NE or NW."],
 ]);
 T("boards",[
  ["Wardrobe and vanity carcass","BWP 710 marine ply","19 mm"],
@@ -657,7 +675,7 @@ T("hw",[
  ["Loft stays","Gas lift-up, soft-close","15"],
  ["Hanging rods","25 mm oval, aluminium, with centre support","7"],
  ["Handles","G-profile aluminium, full shutter height","31"],
- ["Drawer lock","Master wardrobe top drawer only","1"],
+ ["Drawer lock","SW wardrobe top drawer only","1"],
  ["Wall anchors","8 mm sleeve, for all cleat rails","80"],
  ["Desk task lights","LED bar 4000 K, 2'4\", switched at the desk","3"],
  ["Under-shelf light","LED strip 4000 K, over each study desk","3"],
@@ -665,12 +683,12 @@ T("hw",[
  ["Ceiling fans","48\" sweep — 3 bedrooms, 2 in the hall","5"],
 ]);
 T("qty",[
- ["Wardrobe","Son's bedroom","10'7\" x 9'5\"","100 sqft"],
- ["Wardrobe","Daughter's bedroom","10'6\" x 9'5\"","99 sqft"],
- ["Wardrobe","Master bedroom","10'8\" x 9'5\"","101 sqft"],
- ["Floating desk","Son's bedroom","4'0\" x 2'0\"","1 no."],
- ["Floating desk","Daughter's bedroom","4'0\" x 2'0\"","1 no."],
- ["Floating workstation","Master bedroom","5'0\" x 3'6\"","1 no."],
+ ["Wardrobe","Bedroom NE","10'7\" x 9'5\"","100 sqft"],
+ ["Wardrobe","Bedroom NW","10'6\" x 9'5\"","99 sqft"],
+ ["Wardrobe","Bedroom SW","10'8\" x 9'5\"","101 sqft"],
+ ["Floating desk","Bedroom NE","4'0\" x 2'0\"","1 no."],
+ ["Floating desk","Bedroom NW","4'0\" x 2'0\"","1 no."],
+ ["Floating workstation","Bedroom SW","5'0\" x 3'6\"","1 no."],
  ["Cleat rail runs","3 bedrooms + TV wall","4\" wide","24 rft"],
  ["Floating shelves","Study walls","3'6\" avg","3 nos."],
  ["TV unit","Drawing / dining","6'0\" x 1'4\" x 1'6\"","1 no."],
@@ -687,7 +705,7 @@ T("checks",[
  ["Floor to slab soffit in all three bedrooms","Every shutter and loft height in this set assumes 9'6\". A 3\" difference changes all 31 shutters."],
  ["Wall-to-wall width at each wardrobe position, at floor and at 9'0\"","Masonry is rarely plumb. Quote the narrower of the two; scribe fillers at both ends."],
  ["Which end the 4'0\" kitchen/utility stub sits at","Drawn here at the east, window end. If it is the other end, the overhead cabinet run moves with it."],
- ["Window sill height in the master bedroom","Drawn at 2'7\". The workstation top sits at 2'6\", just under it. If the sill is lower, the desk drops with it."],
+ ["Window sill height in bedroom SW","Drawn at 2'7\". The workstation top sits at 2'6\", just under it. If the sill is lower, the desk drops with it."],
  ["Exact centre of the north and south windows","Both are drawn centred on their wall. The frosting and the workstation are set out from them."],
  ["Position of every electrical point behind a wardrobe","A socket behind a carcass is lost. Move it or cut a service panel before the back goes on."],
  ["Clear door opening width at the flat entrance","All carcasses are site-assembled from flat panels if the loft boxes will not turn the corner."],

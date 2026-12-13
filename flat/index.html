@@ -171,6 +171,7 @@
   <div class="grp">
     <button class="wide" id="specBtn">📐 Full size list</button>
     <a href="carpentry-drawings.html" style="display:block;margin-top:5px;text-decoration:none"><button class="wide">📄 Carpentry drawings</button></a>
+    <a href="design-gallery.html" style="display:block;margin-top:5px;text-decoration:none"><button class="wide">🖼️ Design visuals</button></a>
   </div>
 
   <div class="grp">
@@ -197,9 +198,9 @@
   <h2>Design notes</h2>
   <p><b>Daylight is scarce.</b> 3′ gap to 4-storey buildings north &amp; south — those windows give dim reflected light only. The two <b>east balconies</b> are the real light source. Hence pale finishes throughout and task lighting at every desk.</p>
   <p><b>Privacy.</b> Clear sliding glass 3′ from a neighbour: the north and south windows are drawn <span class="k" style="background:#cfd9d6"></span>frosted on the lower half, clear above.</p>
-  <p><b>Floating desks</b> hang on <span class="k" style="background:#b08d57"></span>French-cleat rails — slide along the wall, lift off, re-hang in any other room, and raise as your daughter grows.</p>
+  <p><b>Floating desks</b> hang on <span class="k" style="background:#b08d57"></span>French-cleat rails — slide along the wall, lift off, re-hang in any other room, and raise as a child grows.</p>
   <p><b>No AC.</b> West + south are shaded by the neighbouring blocks, so ceiling fans are enough.</p>
-  <p><b>As built:</b> the kitchen/utility partition is a 4′ stub only — the rest stays open. The son's door is on his <i>west</i> wall off the lobby, so his wardrobe takes the north wall. A wash basin sits in the lobby outside the master bedroom door. The master toilet is <b>attached</b> — its door is on the bedroom's east wall next to the bedroom door, so the workstation moved to the south wall and the wardrobe to the north wall.</p>
+  <p><b>As built:</b> the kitchen/utility partition is a 4′ stub only — the rest stays open. <b>NE</b>'s door is on its <i>west</i> wall off the lobby, so its wardrobe takes the north wall. A wash basin sits in the lobby outside the <b>SW</b> bedroom door. The SW toilet is <b>attached</b> — its door is on the bedroom's east wall next to the bedroom door, so the workstation moved to the south wall and the wardrobe to the north wall.</p>
 </div>
 
 <div class="panel" id="read">Drag to <b>rotate</b> · right-drag to slide · arrow keys slide · scroll zooms to the pointer</div>
@@ -253,18 +254,18 @@ const DH   = 7.0;    // door head height
 
 // ---- room rectangles  [x1, z1, x2, z2] in feet -----------------------
 const R = {
-  balcNE : [0,     0,    11.17, 5   ],  // 11'2" x 5'   son's balcony
-  bedNE  : [0,     5,    11,    16  ],  // 11' x 11'    son  (12y, class 6)
+  balcNE : [0,     0,    11.17, 5   ],  // 11'2" x 5'   NE balcony
+  bedNE  : [0,     5,    11,    16  ],  // 11' x 11'    BEDROOM NE
   wcN    : [0,     16,   7.33,  21  ],  // 7'4" x 5'    common toilet
   pasN   : [7.33,  16,   11,    21  ],  // 3'8" x 5'    lobby
-  bedNW  : [0,     21,   11,    32  ],  // 11' x 11'    daughter (7y, class 2)
+  bedNW  : [0,     21,   11,    32  ],  // 11' x 11'    BEDROOM NW
   balcH  : [11,    2.33, 22,    7.33],  // 11' x 5'     living balcony
   hall   : [11,    7.33, 22,    32  ],  // 11' x 24'8"  drawing / dining
   kitch  : [22,    3,    29.17, 14  ],  // 7'2" x 11'
   util   : [29.5,  3,    33,    14  ],  // 3'6" x 11'
   pasS   : [22,    14,   25.67, 19  ],  // 3'8" x 5'    lobby
   wcS    : [25.67, 14,   33,    19  ],  // 7'4" x 5'    toilet
-  bedSW  : [22,    19,   33,    32  ],  // 11' x 13'    master + workstation
+  bedSW  : [22,    19,   33,    32  ],  // 11' x 13'    BEDROOM SW + workstation
 };
 
 /* ---------------------------------------------------------------- scene */
@@ -457,18 +458,18 @@ function makeWall(x1,z1,x2,z2, t, h, openings=[], mat=mats.wall){
 }
 
 /* ===================== EXTERIOR SHELL ================================= */
-// NORTH wall  x=0, z 0→32   (daughter's centred sliding window)
+// NORTH wall  x=0, z 0→32   (NW centred sliding window)
 makeWall(0,0, 0,32, EWT, CH, [
   {s:24, e:29, y0:2.6, y1:7, glass:'clear'}   // 5' wide, lower half frosted below
 ], mats.wallOut);
 // lower-half privacy frosting on the north window
 slab(gWall, frostMat, -0.07, 24.1, 0.07, 28.9, 2.7, 4.9, {noShadow:true});
 
-// SOUTH wall  x=33, z 3→32  (master bedroom centred sliding window + utility)
+// SOUTH wall  x=33, z 3→32  (SW centred sliding window + utility)
 makeWall(33,3, 33,32, EWT, CH, [
   {s:2.5, e:5.5, y0:3.2, y1:7, glass:'frost'},   // utility
   {s:11.5,e:14.0,y0:4.2, y1:7, glass:'frost'},   // toilet S
-  {s:20,  e:25,  y0:2.6, y1:7, glass:'clear'}    // master: z 23→28
+  {s:20,  e:25,  y0:2.6, y1:7, glass:'clear'}    // SW: z 23→28
 ], mats.wallOut);
 slab(gWall, frostMat, 32.93, 23.1, 33.07, 27.9, 2.7, 4.9, {noShadow:true});
 
@@ -478,7 +479,7 @@ makeWall(0,32, 33,32, EWT, CH, [
 ], mats.wallOut);
 
 // EAST faces: step profile of the building
-makeWall(11,0, 11,5,  EWT, CH, [], mats.wallOut);        // side of son's balcony
+makeWall(11,0, 11,5,  EWT, CH, [], mats.wallOut);        // side of NE balcony
 makeWall(22,2.33, 22,3, EWT, CH, [], mats.wallOut);      // step
 // kitchen + utility east wall, z=3
 makeWall(22,3, 33,3, EWT, CH, [
@@ -505,26 +506,26 @@ function railing(x1,z1,x2,z2){
     box(gWall, mats.metal, px, 3.65, pz, 0.12, 0.14, 0.12);
   }
 }
-railing(0,0, 11.17,0);        // son's balcony, east edge
+railing(0,0, 11.17,0);        // NE balcony, east edge
 railing(11,2.33, 22,2.33);    // living balcony, east edge
 
 /* ===================== INTERNAL WALLS ================================= */
-// son's balcony ↔ son's bedroom — 5' sliding glass door
+// NE balcony ↔ bedroom NE — 5' sliding glass door
 makeWall(0,5, 11,5, WT, CH, [{s:2.5,e:7.5, y0:0, y1:DH, glass:'clear'}]);
 // living balcony ↔ hall — 6' sliding glass door
 makeWall(11,7.33, 22,7.33, WT, CH, [{s:2.5,e:8.5, y0:0, y1:DH, glass:'clear'}]);
 
-// son's bedroom east wall (x=11, z 5→16) — door from hall
+// bedroom NE east wall (x=11, z 5→16) — door from hall
 makeWall(11,5, 11,16, WT, CH, []);
-// son's bedroom WEST wall — his door opens off the lobby
+// bedroom NE WEST wall — its door opens off the lobby
 makeWall(0,16, 11,16, WT, CH, [{s:7.6,e:10.35, y0:0, y1:DH, glass:null}]);
 // toilet N ↔ lobby
 makeWall(7.33,16, 7.33,21, WT, CH, [{s:1.3,e:3.6, y0:0, y1:DH, glass:null}]);
 // lobby ↔ hall (open archway)
 makeWall(11,16, 11,21, WT, CH, [{s:0.4,e:4.6, y0:0, y1:7.5, glass:null}]);
-// lobby/toilet ↔ daughter's bedroom — her door
+// lobby/toilet ↔ bedroom NW — its door
 makeWall(0,21, 11,21, WT, CH, [{s:7.5,e:10.25, y0:0, y1:DH, glass:null}]);
-// daughter's bedroom east wall (sofa sits against this on the hall side) — solid
+// bedroom NW east wall (sofa sits against this on the hall side) — solid
 makeWall(11,21, 11,32, WT, CH, []);
 
 // hall ↔ kitchen (x=22, z 3→14) — 4' opening
@@ -533,16 +534,16 @@ makeWall(22,3, 22,14, WT, CH, [{s:6,e:10, y0:0, y1:7.5, glass:null}]);
 makeWall(29.17,3, 29.17,7, WT, CH, []);   // 4' stub only — utility is open to the kitchen beyond
 // kitchen/utility ↔ toilet+lobby
 makeWall(22,14, 33,14, WT, CH, []);
-// lobby S ↔ toilet S — SOLID: the toilet is attached to the master bedroom only
+// lobby S ↔ toilet S — SOLID: the toilet is attached to bedroom SW only
 makeWall(25.67,14, 25.67,19, WT, CH, []);
 // hall ↔ lobby S (open archway)
 makeWall(22,14, 22,19, WT, CH, [{s:0.4,e:4.6, y0:0, y1:7.5, glass:null}]);
-// master bedroom east wall: entry door from the lobby + ATTACHED toilet door
+// bedroom SW east wall: entry door from the lobby + ATTACHED toilet door
 makeWall(22,19, 33,19, WT, CH, [
   {s:0.40, e:3.15, y0:0, y1:DH, glass:null},   // bedroom entry, off the lobby
   {s:4.00, e:6.75, y0:0, y1:DH, glass:null}    // attached toilet
 ]);
-// master bedroom ↔ hall — solid (TV wall on the hall side)
+// bedroom SW ↔ hall — solid (TV wall on the hall side)
 makeWall(22,19, 22,32, WT, CH, []);
 
 /* ===================== FLOORS ========================================= */
@@ -697,8 +698,8 @@ function plant(cx,cz,s=1){
 }
 function rug(x1,z1,x2,z2,mat){ slab(gFurn, mat, x1,z1,x2,z2, 0.01, 0.07, {noShadow:true}); }
 
-/* ===================== ROOM 1 — SON'S BEDROOM (NE, 11×11) ============= */
-// His door is on the WEST wall (off the lobby), so that wall must stay clear:
+/* ===================== BEDROOM NE (11×11) ============================= */
+// Its door is on the WEST wall (off the lobby), so that wall must stay clear:
 // the full 11' wardrobe takes the north wall and the desk moves to the south wall.
 wardrobe(0.30, 5.21, 2.30, 15.79, 1);
 // floating study desk on the south wall — balcony light arrives from the side
@@ -720,10 +721,10 @@ rug(2.9, 5.7, 8.3, 8.9, mats.offwhite);
 ceilingFan(5.6, 10.8);
 plant(9.9, 13.8, 0.8);
 
-/* ===================== ROOM 2 — DAUGHTER'S BEDROOM (NW, 11×11) ======== */
+/* ===================== BEDROOM NW (11×11) ============================= */
 // wardrobe: full 11' width on the west wall (no window there)
 wardrobe(0.30, 29.70, 10.79, 31.70, -1);
-// floating desk on the east wall — window light from the side, cleat lets it rise as she grows
+// floating desk on the east wall — window light from the side, the cleat lets it rise over the years
 cleatRail(10.75,24.6, 10.75,29.6, [1.55, 2.0, 2.45, 2.9, 3.35, 4.4, 5.0]);
 floatingDesk(8.79, 25.0, 10.79, 29.0, 2.08, -1);
 laptop(9.8, 27.0, 2.08, -Math.PI/2, 1.0);
@@ -739,7 +740,7 @@ rug(3.2, 26.4, 8.4, 29.9, mats.linen);
 ceilingFan(5.5, 26.8);
 plant(2.0, 29.2, 0.7);
 
-/* ===================== ROOM 3 — MASTER + WORKSTATION (SW, 11×13) ====== */
+/* ===================== BEDROOM SW + WORKSTATION (11×13) =============== */
 // The attached toilet's door takes the east wall, so the whole room re-plans:
 // wardrobe to the long north wall, workstation to the south wall, bed to the west.
 wardrobe(22.21, 21.00, 24.21, 31.70, 1);            // 11' full height, north/hall wall
@@ -776,7 +777,7 @@ chair(19.5, 11.6, -Math.PI/2); chair(19.5, 13.3, -Math.PI/2);   // south side, f
 box(gFurn, mats.green, 16.5, 2.75, 12.45, 0.8,0.6,0.8, {noShadow:true});
 pendant(16.5, 12.45, 3.4);
 
-// ---- TV wall on the SOUTH long side (the master bedroom wall).
+// ---- TV wall on the SOUTH long side (the bedroom SW wall).
 // Swapped with the sofa: TV right, sofa left, as the Top plan reads them.
 // Everything here faces -X, into the room, so fronts stand proud at smaller x.
 slab(gFurn, mats.white, 20.35, 21.0, 21.70, 27.0, 0.0, 1.5, {solid:true});   // low unit
@@ -806,7 +807,7 @@ for(let i=0;i<3;i++){                              // three shutters, 2'0" each
 }
 box(gFurn, mats.white, 21.05, 2.55, 20.0, 1.3,1.9,1.8, {noShadow:true});
 
-// ---- sofa opposite on the NORTH long side (the daughter's bedroom wall),
+// ---- sofa opposite on the NORTH long side (the bedroom NW wall),
 // still 6'8" from the screen. Backrest against the wall, so it faces +X.
 slab(gFurn, mats.fabric, 11.20, 21.3, 14.00, 27.3, 0.35, 1.35, {solid:true});
 slab(gFurn, mats.fabric, 11.10, 21.3, 12.00, 27.3, 1.35, 2.75, {noShadow:true});
@@ -900,7 +901,7 @@ function toilet(x1,z1,x2,z2, wcAt, basinAt, showerRect){
 toilet(...R.wcN, [1.3, 19.3], [5.3, 17.2], [0.4, 16.4, 2.6, 16.5]);
 toilet(...R.wcS, [31.6, 17.5], [27.6, 15.5], [32.3, 14.4, 32.4, 16.6]);
 
-/* --- wash basin in the lobby, right outside the master bedroom door --- */
+/* --- wash basin in the lobby, right outside the bedroom SW door ------- */
 slab(gFurn, mats.oakDark, 22.60, 14.28, 25.00, 15.50, 1.25, 2.45, {solid:true});  // vanity
 slab(gFurn, mats.stone,   22.50, 14.22, 25.10, 15.62, 2.45, 2.62, {noShadow:true});// counter
 box(gFurn, mats.white,  23.80, 2.80, 14.95, 1.75, 0.52, 1.15, {noShadow:true});    // bowl
@@ -937,9 +938,9 @@ function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y);
   g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
   g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 
-label("SON · 12y",      "11'0\" × 11'0\"",   5.5, 10.5);
-label("DAUGHTER · 7y",  "11'0\" × 11'0\"",   5.5, 26.5);
-label("MASTER + WORK",  "11'0\" × 13'0\"",  27.5, 25.5);
+label("BEDROOM NE",     "11'0\" × 11'0\"",   5.5, 10.5);
+label("BEDROOM NW",     "11'0\" × 11'0\"",   5.5, 26.5);
+label("BEDROOM SW + WORK","11'0\" × 13'0\"",27.5, 25.5);
 label("DRAWING / DINING","11'0\" × 24'8\"", 16.5, 19.0);
 label("KITCHEN",        "7'2\" × 11'0\"",   25.6,  8.5, .82);
 label("UTILITY",        "3'6\" × 11'0\"",   31.2,  8.5, .70);
@@ -958,7 +959,7 @@ const D3 = (w,d,h)=> FTIN(w)+" × "+FTIN(d)+" × "+FTIN(h);
 const D2 = (w,d)  => FTIN(w)+" × "+FTIN(d);
 
 const SPEC = [
- ["Son · 11′ × 11′", [
+ ["Bedroom NE · 11′ × 11′", [
    ["Wardrobe","full height, 5 shutters + loft above, north wall", D3(10.58,2,9.4), [1.3,9.6,10.5]],
    ["Study desk","floating, hangs on the cleat rail, south wall", D3(4,2,2.5), [9.8,2.8,8.0]],
    ["Cleat rail","6 rungs, 2′0″ to 5′2″ above floor", D2(5,0.18), null],
@@ -967,16 +968,16 @@ const SPEC = [
    ["Bedside table","", D3(1.5,1.5,2.1), null],
    ["Ceiling fan","48″ sweep, hung at 8′4″", D2(4,4), null] ]],
 
- ["Daughter · 11′ × 11′", [
+ ["Bedroom NW · 11′ × 11′", [
    ["Wardrobe","full height, 5 shutters + loft above, west wall", D3(10.49,2,9.4), [5.5,9.6,30.7]],
-   ["Study desk","floating; top at 2′1″ now, re-hang up to 5′0″ as she grows", D3(4,2,2.08), [9.8,2.4,27.0]],
+   ["Study desk","floating; top at 2′1″ now, re-hangs up to 5′0″ as the child grows", D3(4,2,2.08), [9.8,2.4,27.0]],
    ["Cleat rail","7 rungs, 1′7″ to 5′0″ — 3″ apart", D2(5,0.18), null],
    ["Book shelf","on the cleat at 4′5″", D2(3.6,0.85), null],
    ["Single bed","mattress 3′6″ × 6′3″", D3(6.25,3.5,1.75), [3.5,2.1,24.1]],
    ["Bedside table","", D3(1.5,1.5,2.1), null],
    ["Ceiling fan","48″ sweep", D2(4,4), null] ]],
 
- ["Master + workstation · 11′ × 13′", [
+ ["Bedroom SW + workstation · 11′ × 13′", [
    ["Wardrobe","full height, 5 shutters + loft above, north wall", D3(10.7,2,9.4), [23.2,9.6,26.4]],
    ["Workstation","floating; 34″ ultrawide + three laptops", D3(5,3.5,2.5), [30.9,2.8,22.5]],
    ["Cleat rail","2 rungs run the full 5′0″ below the sill; 4 upper rungs stop at 3′0″, clear of the window", D2(5,0.18), null],
@@ -1006,12 +1007,12 @@ const SPEC = [
    ["Washing machine","", D3(2.3,2.4,3.1), null],
    ["Utility counter","with sink", D3(3,2.2,2.85), null] ]],
 
- ["Lobby · outside the master bedroom", [
-   ["Wash basin vanity","counter at 2′7″", D3(2.6,1.4,2.62), [23.8,3.2,14.9]],
+ ["Lobby · outside bedroom SW", [
+   ["Wash basin vanity","counter at 2′7″, serves the dining side", D3(2.6,1.4,2.62), [23.8,3.2,14.9]],
    ["Mirror","underside at 3′2″", D2(2.2,2.6), null] ]],
 
  ["Doors, glazing, ceiling", [
-   ["Balcony sliders","son’s 5′0″ wide, living 6′0″ wide", D2(5,7), null],
+   ["Balcony sliders","NE 5′0″ wide, living 6′0″ wide", D2(5,7), null],
    ["Room doors","all five", D2(2.75,7), null],
    ["North & south windows","sliding, clear glass, lower half frosted", D3(5,0.09,4.4), null],
    ["Clear ceiling height","assumed — worth you measuring", FTIN(9.5), null] ]],
@@ -1071,7 +1072,7 @@ function dimLine(x1,z1,x2,z2,text,off){
 dimLine(0,0, 33,0, "33'0\"  overall", -4.5);
 dimLine(0,0, 0,32, "32'0\"  overall", -4.5);
 dimLine(11,32, 22,32, "11'0\"  hall", 4.0);
-dimLine(33,19, 33,32, "13'0\"  master", 4.5);
+dimLine(33,19, 33,32, "13'0\"  SW", 4.5);
 
 /* ===================== SPACE USED vs SPACE LEFT ======================= */
 /* A chain of floor dimensions per room. Every segment is either a piece of
@@ -1124,14 +1125,14 @@ function spaceChain(axis, at, segs){
   }
 }
 
-// --- son · 10'6" x 10'7" inside -----------------------------------------
+// --- bedroom NE · 10'6" x 10'7" inside ---------------------------------
 spaceChain('x', 6.6, [[0.30,2.30,false],[2.30,8.79,true],[8.79,10.79,false]]);
 spaceChain('z', 3.9, [[5.21,9.30,true],[9.30,15.55,false],[15.55,15.79,true]]);
-// --- daughter -----------------------------------------------------------
+// --- bedroom NW ---------------------------------------------------------
 spaceChain('x', 23.4, [[0.35,6.60,false],[6.60,10.79,true]]);
 spaceChain('z', 9.9,  [[21.21,25.00,true],[25.00,29.00,false],
                        [29.00,29.70,true],[29.70,31.70,false]]);
-// --- master · two chains: the workstation row and the bed row -----------
+// --- bedroom SW · two chains: the workstation row and the bed row -------
 spaceChain('x', 22.4, [[22.21,24.21,false],[24.21,29.20,true],[29.20,32.70,false]]);
 spaceChain('x', 28.6, [[22.21,24.21,false],[24.21,25.90,true],
                        [25.90,30.90,false],[30.90,32.70,true]]);
@@ -1181,8 +1182,8 @@ const VIEWS = {
   dollhouse:{p:[ -4, 58, 60], t:[16.5, 0, 18]},
   plan     :{p:[16.5, 78, 33], t:[16.5, 0, 16]},
   iso2     :{p:[ 58, 50, -26], t:[16.5, 0, 16]},
-  bedNE    :{p:[ -9, 19, 25], t:[ 5.5, 2.5, 10.0]},   // sees his desk wall + balcony
-  bedNW    :{p:[ -9, 19, 13], t:[ 5.5, 2.5, 26.5]},   // sees her desk + wardrobe
+  bedNE    :{p:[ -9, 19, 25], t:[ 5.5, 2.5, 10.0]},   // sees the NE desk wall + balcony
+  bedNW    :{p:[ -9, 19, 13], t:[ 5.5, 2.5, 26.5]},   // sees the NW desk + wardrobe
   bedSW    :{p:[ 11, 21,  7], t:[27.5, 2.5, 26.5]},   // sees the workstation + attached toilet
   lobbyS   :{p:[ 15, 11, 26], t:[23.8, 3.0, 15.0]},   // the new wash basin
   hall     :{p:[ -8, 20, 45], t:[16.5, 2.5, 20]},     // sees the TV wall head-on, from the north
@@ -1199,8 +1200,8 @@ function flyTo(key){
   anim={t:0, p0:camera.position.clone(), t0:controls.target.clone(),
         p1:new THREE.Vector3(...fitPos(v.p, v.t, k)), t1:new THREE.Vector3(...v.t)};
 }
-const ROOMBTNS=[['bedNE','Son','11×11'],['bedNW','Daughter','11×11'],
-                ['bedSW','Master','11×13'],['hall','Living','11×24′8″'],
+const ROOMBTNS=[['bedNE','NE','11×11'],['bedNW','NW','11×11'],
+                ['bedSW','SW','11×13'],['hall','Living','11×24′8″'],
                 ['kitch','Kitchen','7′2″×11'],['balcNE','Balcony','11′2″×5'],
                 ['lobbyS','Basin','lobby'],['puja','Puja','2′2″ · NE']];
 const rr=document.getElementById('rooms');
